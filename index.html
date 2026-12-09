@@ -164,6 +164,76 @@ body.airport .bar{background:linear-gradient(90deg,#f5c518,#ffb347)}
 
 body.airport table.l2{font-size:min(1.45vw,2.75vh)}
 body.airport table.l2 td{padding:.26em .6em}
+
+/* ===== FIDS board (design from GPT-6 via AiPASS, adapted) ===== */
+body.fidsmode .top{display:none}
+body.fidsmode{background:radial-gradient(ellipse at 50% 35%,#343128 0%,#1b1a16 54%,#10100e 100%)}
+body.fidsmode .fx,body.fidsmode::before{opacity:0}
+.fids{gap:1.8vh;color:#e6e2d6}
+.fx-head{flex:0 0 10.4vh;display:flex;align-items:center;justify-content:space-between;padding:0 2.8vh;background:linear-gradient(180deg,#f5bd59,#d98e21);color:#21170c;border:1px solid #ffd47d;box-shadow:0 .5vh 0 #6f481b,0 1.1vh 2.2vh #0008}
+.fx-brand{display:flex;align-items:center;gap:2vh}
+.fx-logo{height:7vh;background:#fff;border-radius:.8vh;padding:.4vh .8vh}
+.fx-mark{width:1.1vh;height:5vh;background:#38240d;box-shadow:.4vh 0 0 #a86513}
+.fids h1{margin:0;font-size:4.8vh;line-height:1;letter-spacing:.17em;font-weight:800;font-family:'Kanit',sans-serif}
+.fx-sub{margin-top:.7vh;font-size:1.5vh;font-weight:600;letter-spacing:.2em;opacity:.8}
+.fx-right{text-align:right;font-weight:700;letter-spacing:.12em}
+.fx-live{display:flex;justify-content:flex-end;align-items:center;gap:.9vh;font-size:1.4vh;margin-bottom:.6vh}
+.fx-dot{width:.9vh;height:.9vh;border-radius:50%;background:#3e5927;box-shadow:0 0 1vh #527a32;animation:fxlive 2s infinite}
+@keyframes fxlive{50%{background:#7fbf4a}}
+#fx-clock{font-size:2.8vh;letter-spacing:.1em;font-variant-numeric:tabular-nums;font-family:'Roboto Mono',monospace}
+.fx-hero{flex:0 0 22vh;display:grid;grid-template-columns:1fr 36vh;gap:2vh}
+.fx-panel{border:1px solid #45433b;background:linear-gradient(145deg,#22221e,#171714);box-shadow:inset 0 1px 0 #ffffff0a,0 1vh 2.2vh #0005}
+.fx-heropanel{padding:2.2vh 2.8vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.fx-heropanel::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 3px,#000 4px 5px)}
+.fx-eyebrow{color:#f0ad36;font-weight:600;font-size:1.6vh;letter-spacing:.2em;margin-bottom:1.2vh}
+.fx-total{display:flex;align-items:center;gap:1.4vh}
+.fx-cur{color:#ffd276;font-size:5vh;font-weight:700}
+.fx-meta{padding:2vh 2.3vh;display:flex;flex-direction:column;justify-content:center}
+.fx-mlabel{font-size:1.4vh;color:#a6a296;font-weight:600;letter-spacing:.12em;margin-bottom:.8vh}
+.fx-rule{height:1px;background:#393831;margin:1.4vh 0}
+.fx-table{flex:1 1 auto;min-height:0;padding:1.1vh 1.7vh 1.3vh;display:flex;flex-direction:column}
+.fx-th,.fx-tr{display:grid;grid-template-columns:1.55fr 1.25fr .9fr .75fr 1.15fr;align-items:center}
+.fx-th{flex:0 0 5vh;color:#1f170c;background:linear-gradient(180deg,#efb752,#ca8120);border:1px solid #f6c96e;font-size:1.5vh;font-weight:800;letter-spacing:.14em}
+.fx-th>div{padding:0 1.7vh;border-right:1px solid #80521c}
+.fx-th>div:last-child{border-right:0}
+.fx-th small{letter-spacing:0;font-weight:600;opacity:.75;margin-left:.4em}
+.fx-rows{flex:1;display:flex;flex-direction:column;min-height:0}
+.fx-tr{flex:1 1 0;border-bottom:1px solid #38372f;background:linear-gradient(90deg,#1c1c19,#181815)}
+.fx-tr:last-child{border-bottom:0}
+.fx-cell{height:100%;display:flex;align-items:center;gap:1vh;padding:0 1.7vh;overflow:hidden;border-right:1px solid #302f29}
+.fx-cell:last-child{border-right:0}
+.fx-sdot{flex:0 0 1vh;width:1vh;height:1vh;border-radius:50%;background:var(--c);box-shadow:0 0 .9vh var(--c)}
+.fx-foot{flex:0 0 6.4vh;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vh}
+.fx-g{display:flex;align-items:center;gap:1.2vh;padding:0 1.6vh;border:1px solid #45433b;background:linear-gradient(145deg,#22221e,#171714);font-size:1.45vh;color:#c9c5b8;letter-spacing:.06em}
+.fx-g b{color:var(--c);font-weight:700;letter-spacing:.12em}
+.flap-strip{display:flex;align-items:center;gap:.3vh;flex:0 0 auto}
+.flap{position:relative;flex:0 0 var(--fw);width:var(--fw);height:var(--fh);perspective:50vh;color:#e9e5d9;background:#090a09;border:1px solid #33332e;border-radius:3px;box-shadow:0 2px 2px #000,inset 0 1px 0 #ffffff0a;font-family:'Roboto Mono','Arial Narrow',monospace;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.flap .ft,.flap .fb,.flap .flt,.flap .flb{position:absolute;inset-inline:0;height:50%;overflow:hidden;display:block;font-size:var(--ff);backface-visibility:hidden;color:transparent}
+.flap .ft,.flap .flt{top:0;border-bottom:1px solid #000;border-radius:2px 2px 0 0;background:#0d0e0d}
+.flap .fb,.flap .flb{bottom:0;border-top:1px solid #2c2c27;border-radius:0 0 2px 2px;background:#080908}
+.flap .ft::after,.flap .fb::after,.flap .flt::after,.flap .flb::after{content:attr(data-char);position:absolute;left:0;width:100%;height:var(--fh);line-height:var(--fh)}
+.flap .ft::after,.flap .flt::after{top:0;color:#f0ede3;text-shadow:0 1px 0 #fff2}
+.flap .fb::after,.flap .flb::after{top:calc(var(--fh) * -.5);color:#d8d4c8;text-shadow:0 1px 1px #000}
+.flap .hinge{position:absolute;left:0;right:0;top:50%;height:2px;transform:translateY(-1px);z-index:5;background:linear-gradient(90deg,#050605,#46463f 45%,#050605);box-shadow:0 1px 2px #000}
+.flap .flt,.flap .flb{display:none;z-index:3}
+.flap.flipping .flt,.flap.flipping .flb{display:block}
+.flap.flipping .flt{transform-origin:bottom;animation:fxtop .19s ease-in forwards;z-index:4}
+.flap.flipping .flb{transform-origin:top;transform:rotateX(90deg);animation:fxbot .19s .19s ease-out forwards;z-index:2}
+@keyframes fxtop{from{transform:rotateX(0);filter:brightness(1)}to{transform:rotateX(-90deg);filter:brightness(.65)}}
+@keyframes fxbot{from{transform:rotateX(90deg);filter:brightness(.65)}to{transform:rotateX(0);filter:brightness(1)}}
+.fx-large .flap{--fw:7vh;--fh:9.4vh;--ff:6.2vh;border-color:#3d3b33}
+.fx-large{gap:.5vh}
+.fx-mid .flap{--fw:3.9vh;--fh:5vh;--ff:3.2vh}
+.fx-row .flap{--fw:3.1vh;--fh:4.4vh;--ff:2.7vh}
+.fx-row{gap:.2vh}
+.fx-foot .flap{--fw:2.8vh;--fh:3.8vh;--ff:2.4vh}
+.flap-sp{flex:0 0 .8vh;width:.8vh}
+@media (prefers-reduced-motion:reduce){.flap.flipping .flt,.flap.flipping .flb{animation-duration:.01ms}.fx-dot{animation:none}}
+
+.fx-sub,.fx-eyebrow,.fx-mlabel,.fx-live{letter-spacing:.02em !important}
+.fx-sub{font-size:1.7vh}
+.fx-eyebrow{font-size:1.9vh}
+.fx-mlabel{font-size:1.6vh}
 </style>
 </head>
 <body>
@@ -175,21 +245,20 @@ body.airport table.l2 td{padding:.26em .6em}
     <div class="meta"><span id="asof"></span><button class="btn" id="fs">⛶ เต็มจอ</button></div>
   </div>
   <div class="stage">
-    <section class="slide on board" id="board">
-      <div class="bd-head">
-        <div class="bd-title"><b>SALES BOARD</b><i>ยอดขาย Resell สะสม ธันวาคม 2026</i></div>
-        <div class="bd-clock"><span id="bd-time">--:--</span><small id="bd-asof"></small></div>
-      </div>
-      <div class="bd-top">
-        <div class="bd-cell"><label>ยอดขายรวม (บาท)</label><div class="fl-row big" id="bd-total"></div></div>
-        <div class="bd-cell"><label>ผ่านเกณฑ์รับสิทธิ์ (คน)</label><div class="fl-row big" id="bd-tickets"></div></div>
-        <div class="bd-cell"><label>AOV เฉลี่ย (บาท)</label><div class="fl-row big" id="bd-aov"></div></div>
-      </div>
-      <div class="bd-table">
-        <div class="bd-tr bd-th"><span>TEAM<small>ทีม</small></span><span>SALES MTD<small>ยอดขายสะสม</small></span><span>DAILY AVG<small>เฉลี่ยต่อวัน</small></span><span>% TARGET<small>% เป้าทีม</small></span><span>QUALIFIED<small>ผ่านเกณฑ์</small></span><span>SPV STATUS<small>สถานะ SPV</small></span></div>
-        <div id="bd-rows"></div>
-      </div>
-      <div class="bd-foot" id="bd-foot"></div>
+    <section class="slide on fids" id="board">
+      <header class="fx-head">
+        <div class="fx-brand"><img class="fx-logo" id="fx-logo" alt="Enforte"><div class="fx-mark"></div><div><h1>SALES BOARD</h1><div class="fx-sub">ยอดขาย RESELL สะสม · ธันวาคม 2026</div></div></div>
+        <div class="fx-right"><div class="fx-live"><span class="fx-dot"></span><span id="fx-asof"></span></div><div id="fx-clock">00:00:00</div></div>
+      </header>
+      <section class="fx-hero">
+        <div class="fx-panel fx-heropanel"><div class="fx-eyebrow">ยอดขายรวม (บาท)</div><div class="fx-total"><span class="fx-cur">฿</span><div id="fx-total" class="flap-strip fx-large"></div></div></div>
+        <aside class="fx-panel fx-meta"><div><div class="fx-mlabel">ผ่านเกณฑ์รับสิทธิ์ (คน)</div><div id="fx-q" class="flap-strip fx-mid"></div></div><div class="fx-rule"></div><div><div class="fx-mlabel">AOV เฉลี่ย (บาท)</div><div id="fx-aov" class="flap-strip fx-mid"></div></div></aside>
+      </section>
+      <section class="fx-panel fx-table">
+        <div class="fx-th"><div>TEAM <small>ทีม</small></div><div>SALES MTD <small>ยอดขายสะสม</small></div><div>% TARGET <small>% เป้าทีม</small></div><div>QUALIFIED <small>ผ่านเกณฑ์</small></div><div>SPV STATUS <small>สถานะ SPV</small></div></div>
+        <div id="fx-rows" class="fx-rows"></div>
+      </section>
+      <footer class="fx-foot" id="fx-foot"></footer>
     </section>
     <section class="slide">
       <div class="bd-head"><div class="bd-title"><b>SPV FLIGHT PATH</b><i>ทีมไหนถึงเป้าหมายก่อน</i></div></div>
@@ -295,41 +364,63 @@ function flapRow(host, text, opts = {}) {
     setTimeout(tick, (opts.delay || 0) + i * 25);
   });
 }
+function makeFlap() {
+  const f = el('span', 'flap');
+  ['ft','fb','flt','flb'].forEach((c) => { const h = el('span', c); h.dataset.char = ' '; f.appendChild(h); });
+  f.appendChild(el('span', 'hinge')); return f;
+}
+function setFlap(f, ch) {
+  const c = ch === ' ' ? ' ' : ch, q = (k) => f.querySelector('.' + k);
+  q('flt').dataset.char = q('ft').dataset.char; q('flb').dataset.char = c;
+  if (still) { q('ft').dataset.char = c; q('fb').dataset.char = c; return; }
+  f.classList.remove('flipping'); void f.offsetWidth; f.classList.add('flipping');
+  setTimeout(() => { q('ft').dataset.char = c; q('fb').dataset.char = c; f.classList.remove('flipping'); }, 410);
+}
+function addFlaps(host, value, delay = 0) {
+  host.replaceChildren(); const fl = [];
+  [...String(value)].forEach((ch) => { if (ch === ',') { host.appendChild(el('span', 'flap-sp')); return; } const f = makeFlap(); host.appendChild(f); fl.push([f, ch]); });
+  fl.forEach(([f, ch], i) => {
+    if (still) { setFlap(f, ch); return; }
+    let spins = 2 + Math.floor(Math.random() * 3);
+    const spin = () => { if (spins-- > 0) { setFlap(f, CHARS[(Math.random() * CHARS.length) | 0]); setTimeout(spin, 420); } else setFlap(f, ch); };
+    setTimeout(spin, delay + i * 72);
+  });
+}
 function renderBoard() {
-  flapRow($('bd-total'), fmt(total));
-  flapRow($('bd-tickets'), (count('TOP') + count('NORMAL') + count('BLIND BOX')) + '/' + agents.length);
-  flapRow($('bd-aov'), fmt(orders ? total / orders : 0));
-  $('bd-asof').textContent = 'ข้อมูล ณ ' + DATA.asOf;
-  const rows = $('bd-rows'); rows.replaceChildren();
+  const lg = document.querySelector('.logo'); if (lg && !$('fx-logo').src) $('fx-logo').src = lg.src;
+  $('fx-asof').textContent = 'ข้อมูล ณ ' + DATA.asOf;
+  addFlaps($('fx-total'), fmt(total), 100);
+  addFlaps($('fx-q'), (count('TOP') + count('NORMAL') + count('BLIND BOX')) + '/' + agents.length, 300);
+  addFlaps($('fx-aov'), fmt(orders ? total / orders : 0), 500);
+  const rows = $('fx-rows'); rows.replaceChildren();
   ['Awesome','Infinity','Wealthy','Super-rich','Speed One'].map((team) => {
     const rs = agents.filter((a) => a.team === team);
     const sale = rs.reduce((x, a) => x + a.sale, 0), target = rs.reduce((x, a) => x + a.target, 0);
     const pct = target ? Math.round(sale / WD / target * 1000) / 10 : 0;
     const passed = rs.filter((a) => ['TOP','NORMAL','BLIND BOX'].includes(a.status)).length;
-    return {team, sale, avg: sale / WD, pct, passed, n: rs.length, ok: pct >= 100 && passed * 2 >= rs.length};
+    return {team, sale, pct, passed, n: rs.length, ok: pct >= 100 && passed * 2 >= rs.length};
   }).sort((x, y) => y.pct - x.pct).forEach((t, i) => {
-    const r = el('div', 'bd-tr');
-    const tm = el('span', 'fl-row'), sl = el('span', 'fl-row'), av = el('span', 'fl-row'), pc = el('span', 'fl-row'), q = el('span', 'fl-row');
-    const st = el('span', 'cls'); st.style.setProperty('--c', t.ok ? '#2ed3b7' : t.pct >= 90 ? '#f5c518' : '#777');
-    const sf = el('span', 'fl-row'); st.append(el('i', 'lamp'), sf);
-    r.append(tm, sl, av, pc, q, st); rows.appendChild(r);
-    const d = i * 140;
-    flapRow(tm, t.team.toUpperCase(), {delay: d});
-    flapRow(sl, fmt(t.sale), {delay: d + 40});
-    flapRow(av, fmt(t.avg), {delay: d + 80});
-    flapRow(pc, t.pct.toFixed(1) + '%', {delay: d + 120});
-    flapRow(q, t.passed + '/' + t.n, {delay: d + 160});
-    flapRow(sf, t.ok ? 'ผ่านเกณฑ์ SPV' : t.pct >= 90 ? 'ใกล้ผ่านเกณฑ์' : 'ยังไม่ผ่าน', {word: true, delay: d});
+    const r = el('div', 'fx-tr'); const cells = [0,1,2,3,4].map(() => el('div', 'fx-cell'));
+    const strips = [0,1,2,3,4].map(() => el('div', 'flap-strip fx-row'));
+    cells.forEach((c, k) => { if (k === 4) { const d = el('span', 'fx-sdot'); d.style.setProperty('--c', t.ok ? '#a6c986' : t.pct >= 90 ? '#f0ad36' : '#df8b6f'); c.appendChild(d); } c.appendChild(strips[k]); });
+    r.append(...cells); rows.appendChild(r);
+    const d = 250 + i * 170;
+    addFlaps(strips[0], t.team.toUpperCase(), d);
+    addFlaps(strips[1], fmt(t.sale), d + 130);
+    addFlaps(strips[2], t.pct.toFixed(1) + '%', d + 250);
+    addFlaps(strips[3], t.passed + '/' + t.n, d + 370);
+    addFlaps(strips[4], t.ok ? 'PASSED' : t.pct >= 90 ? 'NEAR' : 'BEHIND', d + 490);
   });
-  const foot = $('bd-foot'); foot.replaceChildren();
-  [['TOP','≥ 120%'],['NORMAL','110–119.9%'],['BLIND BOX','100–109.9%'],['AOV ไม่ถึง','ถึงเป้า AOV ต่ำ']].forEach(([k, r]) => {
-    const g = el('div', 'g'), n = el('span', 'fl-row'), t = el('div'); const [lab, col] = CLS[k];
-    const lamp = el('i', 'lamp'); g.style.setProperty('--c', col); t.append(document.createTextNode(lab === 'AOV LOW' ? 'AOV LOW' : lab), el('br'), document.createTextNode(r));
-    g.append(lamp, n, t); foot.appendChild(g); flapRow(n, String(count(k)).padStart(2, '0'), {delay: 400});
+  const foot = $('fx-foot'); foot.replaceChildren();
+  [['TOP','≥ 120%','#f5c518'],['NORMAL','110–119.9%','#ff8a50'],['BLIND BOX','100–109.9%','#2ed3b7'],['AOV ไม่ถึง','ถึงเป้า AOV ต่ำ','#ff5c9a']].forEach(([k, rg, col], i) => {
+    const g = el('div', 'fx-g'); g.style.setProperty('--c', col);
+    const d = el('span', 'fx-sdot'); const n = el('div', 'flap-strip'); const t = el('div');
+    t.append(el('b', null, k === 'AOV ไม่ถึง' ? 'AOV LOW' : k), el('br'), document.createTextNode(rg));
+    g.append(d, n, t); foot.appendChild(g); addFlaps(n, String(count(k)).padStart(2, '0'), 900 + i * 120);
   });
 }
-const tickClock = () => { const d = new Date(); $('bd-time').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
-tickClock(); setInterval(tickClock, 15000);
+const tickClock = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); $('fx-clock').textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
+tickClock(); setInterval(tickClock, 1000);
 const slides = Array.from(document.querySelectorAll('.slide'));
 slides.forEach((_, i) => { const d = el('div', 'dot'); d.onclick = () => go(i); $('dots').appendChild(d); });
 let idx = 0, timer = null;
@@ -340,6 +431,7 @@ function go(i) {
   if (slides[idx].querySelector('#teams')) race();
   if (idx === 0) renderBoard();
   document.body.classList.add('airport');
+  document.body.classList.toggle('fidsmode', idx === 0);
   document.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === idx));
   const dur = Number(slides[idx].dataset.dur) || 15000;
   bar.style.transitionDuration = dur + 'ms';
