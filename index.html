@@ -293,6 +293,8 @@ body.isfs .btn#fs,body.isfs .fx-fs{display:none}
 #teams .rwy{position:absolute;left:2.2vh;top:50%;transform:translateY(-135%);font-size:2.1vh;color:rgba(255,255,255,.72);white-space:nowrap;z-index:1;font-variant-numeric:tabular-nums}
 #teams .rwy b{color:#fff;font-weight:700;font-size:1.15em}
 #teams .rwy b.tg{color:#ffd76a}
+.team.thd{flex:0 0 auto;font-size:min(1.15vw,2.2vh);color:#f5c518;border-bottom:2px solid rgba(245,197,24,.6);padding-bottom:.8vh;margin-top:1vh}
+.team.thd span:nth-child(3){padding-left:2.2vh}
 </style>
 </head>
 <body>
@@ -327,6 +329,7 @@ body.isfs .btn#fs,body.isfs .fx-fs{display:none}
     </section>
     <section class="slide">
       <div class="bd-head"><div class="bd-title"><b>SPV FLIGHT PATH</b><i>ถึง 100% ของเป้าทีม + ลูกทีมผ่านเกณฑ์ครึ่งทีม = SPV รับสิทธิ์</i></div></div>
+      <div class="team thd"><span>อันดับ</span><span>ทีม</span><span>เฉลี่ย/วัน / เป้า/วัน (บาท)</span><span>% เป้าทีม</span></div>
       <div class="teams" id="teams"></div>
     </section>
     <section class="slide" id="near-slide">
@@ -375,7 +378,7 @@ teamStats.forEach((t, i) => {
   fin.style.left = (100 / XMAX * 100) + '%';
   tr.append(trail, fin); tr.insertAdjacentHTML('beforeend', carSvg(TEAMCOL[t.team]));
   tr.dataset.w = Math.min(w, 94);
-  { const rl = el('div', 'rwy'); rl.append(el('span', null, 'เฉลี่ย/วัน '), el('b', null, fmt(t.avg)), el('span', null, ' / เป้า '), el('b', 'tg', fmt(t.target))); tr.appendChild(rl); }
+  { const rl = el('div', 'rwy'); rl.append(el('b', null, fmt(t.avg)), el('span', null, ' / '), el('b', 'tg', fmt(t.target))); tr.appendChild(rl); }
   const v = el('div', 'val', t.pct.toFixed(1) + '%');
   if (t.ok) v.appendChild(el('span', 'flag', 'SPV ผ่านเกณฑ์'));
   v.appendChild(el('small', i === 0 ? null : 'gap', i === 0 ? 'นำอยู่ · ผ่านเกณฑ์ ' + t.passed + '/' + t.n + ' คน' : 'ตามหลัง ' + (leader - t.pct).toFixed(1) + '% · ผ่านเกณฑ์ ' + t.passed + '/' + t.n));
