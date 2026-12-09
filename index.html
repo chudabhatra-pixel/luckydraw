@@ -421,6 +421,12 @@ body.lastcall .fx-top,body.lastcall .fx-th{filter:hue-rotate(-28deg) saturate(1.
 .car,#teams .car{filter:none !important}
 #teams .trail{box-shadow:none !important}
 .fids .fx-g2 .flap .fsz .unit{font-size:2vh;color:#fff;font-weight:500;margin-left:.45em}
+/* unified background + dip-to-background transitions */
+body,body.airport,body.fidsmode{background:radial-gradient(ellipse at 50% 35%,#343128 0%,#1b1a16 54%,#10100e 100%) fixed !important;transition:none !important}
+.slide{transition:opacity .6s ease !important}
+.slide.on{transition:opacity .8s ease .55s !important}
+#fx-total .flap:not(.fxin)::before{animation:none}
+body.fidsmode::before{opacity:1 !important}
 </style>
 </head>
 <body>
@@ -633,11 +639,11 @@ function renderBoard() {
   const lg = document.querySelector('.logo'); if (lg && !$('fx-logo').src) $('fx-logo').src = lg.src;
   $('fx-asof').textContent = 'ข้อมูล ณ ' + DATA.asOf;
   addFlaps($('fx-total'), fmt(total), 100);
-  { const z = $('fx-total').querySelector('.fsz'); if (z && !still) { const t0 = performance.now(); const st = (t) => { const k = Math.min(1, (t - t0) / 1600); z.textContent = fmt(total * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(st); else z.textContent = fmt(total); }; requestAnimationFrame(st); } }
+
   { const tgt = Object.values(TEAM_TGT).reduce((x, v) => x + v, 0), tp = tgt ? total / WD / tgt * 100 : 0;
     let mwd = 0; for (let d = 1; d <= 31; d++) if (new Date(2026, 11, d).getDay() !== 0) mwd++;
     addFlaps($('fx-avg'), fmt(total / WD), 200); addFlaps($('fx-tp'), tp.toFixed(1) + '%', 350); addFlaps($('fx-wd'), WD + '/' + mwd, 500);
-    const pf = $('fx-pfill'); pf.style.width = '0%'; pf.style.background = tp >= 100 ? '#2ed3b7' : '#f5c518'; setTimeout(() => { pf.style.width = Math.min(tp, 100) + '%'; }, 300);
+    const pf = $('fx-pfill'); pf.style.background = tp >= 100 ? '#2ed3b7' : '#f5c518'; pf.dataset.w = Math.min(tp, 100);
     $('fx-ptxt').textContent = 'ยอดเฉลี่ยรายวัน เทียบเป้ารวม ' + tp.toFixed(1) + '%'; }
   addFlaps($('fx-q'), (count('TOP') + count('NORMAL') + count('BLIND BOX')) + '/' + agents.length, 300);
   addFlaps($('fx-aov'), fmt(orders ? total / orders : 0), 500);
@@ -674,15 +680,24 @@ const slides = Array.from(document.querySelectorAll('.slide'));
 slides.forEach((_, i) => { const d = el('div', 'dot'); d.onclick = () => go(i); $('dots').appendChild(d); });
 let idx = 0, timer = null;
 const bar = $('bar');
+
+function playBoard() {
+  const z = $('fx-total').querySelector('.fsz');
+  if (z && !still) { z.textContent = fmt(0); const t0 = performance.now() + 700; const st = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / 1600)); z.textContent = fmt(total * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(st); else z.textContent = fmt(total); }; requestAnimationFrame(st); }
+  const pf = $('fx-pfill'); pf.style.transition = 'none'; pf.style.width = '0%'; void pf.offsetWidth; pf.style.transition = ''; setTimeout(() => { pf.style.width = pf.dataset.w + '%'; }, 900);
+}
+function replay(sec) { const fs = sec.querySelectorAll('.flap.fxin'); fs.forEach((f) => f.classList.remove('fxin')); void sec.offsetWidth; fs.forEach((f) => f.classList.add('fxin')); }
+let boardBuilt = false, finalBuilt = false, fsT = null;
 function go(i) {
   idx = (i + slides.length) % slides.length;
   for (let k = 0; k < slides.length && slides[idx].dataset.skip; k++) idx = (idx + (i >= idx ? 1 : 1)) % slides.length;
   slides.forEach((s, j) => s.classList.toggle('on', j === idx));
   if (slides[idx].querySelector('#teams')) race();
-  if (idx === 0) renderBoard();
-  if (slides[idx].id === 'near-slide') renderFinal();
+  if (idx === 0) { if (!boardBuilt) { renderBoard(); boardBuilt = true; } else replay(slides[0]); playBoard(); }
+  if (slides[idx].id === 'near-slide') { if (!finalBuilt) { renderFinal(); finalBuilt = true; } else replay(slides[idx]); }
   document.body.classList.add('airport');
-  document.body.classList.toggle('fidsmode', idx === 0);
+  const toFids = idx === 0; clearTimeout(fsT);
+  if (!document.body.classList.contains('fidsmode') && !toFids) {} else fsT = setTimeout(() => document.body.classList.toggle('fidsmode', toFids), document.body.classList.contains('fidsmode') === toFids ? 0 : 580);
   document.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === idx));
   const dur = Number(slides[idx].dataset.dur) || 15000;
   bar.style.transitionDuration = dur + 'ms';
@@ -691,6 +706,7 @@ function go(i) {
 }
 
 go(0);
+setTimeout(() => { if (!finalBuilt) { renderFinal(); finalBuilt = true; } }, 2500);
 document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === ' ') go(idx + 1); if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'f' || e.key === 'Enter') toggleFs(); });
 document.querySelector('.stage').addEventListener('click', () => go(idx + 1));
 
