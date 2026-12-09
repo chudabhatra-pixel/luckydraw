@@ -388,7 +388,7 @@ body.lastcall .fx-top,body.lastcall .fx-th{filter:hue-rotate(-28deg) saturate(1.
 /* popup */
 .pop{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(5,6,8,.7)}
 .pop.on{display:flex}
-.pop-card{position:relative;min-width:50vw;max-width:80vw;max-height:84vh;overflow:auto;background:#16150f;border:2px solid #f5c518;border-radius:18px;padding:3vh 2.4vw;animation:annin .35s ease-out both}
+.pop-card{position:relative;width:60vw;box-sizing:border-box;max-height:84vh;overflow:auto;background:#16150f;border:2px solid #f5c518;border-radius:18px;padding:3vh 2.4vw;animation:annin .35s ease-out both}
 .pop-x{position:absolute;top:1.4vh;right:1.2vw;background:none;border:0;color:#fff;font-size:3vh;cursor:pointer}
 .pop-h{border-left:8px solid var(--tc);padding-left:1vw;margin-bottom:2vh}
 .pop-h b{display:block;font-size:4.6vh;line-height:1.1}
@@ -396,7 +396,7 @@ body.lastcall .fx-top,body.lastcall .fx-th{filter:hue-rotate(-28deg) saturate(1.
 .pop-k{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;margin-bottom:2.4vh}
 .pop-k div{background:rgba(255,255,255,.05);border-radius:10px;padding:1.4vh 1vw}
 .pop-k label{display:block;font-size:1.8vh;color:rgba(255,255,255,.6)}
-.pop-k b{font-size:3.2vh;color:#ffd76a}
+.pop-k b{font-size:3.2vh;color:#ffd76a;white-space:nowrap}.pop-k b.low{color:#ff8fb6}.pop-k div{min-width:0}
 .pop-t{width:100%;border-collapse:collapse;font-size:2.5vh}
 .pop-t th{font-size:1.9vh;color:#f5c518;text-align:left;padding:.6vh .8vw;border-bottom:2px solid rgba(245,197,24,.5)}
 .pop-t td{padding:.9vh .8vw;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -779,7 +779,7 @@ function agentPop(a, rank) {
     const h = el('div', 'pop-h'); h.style.setProperty('--tc', TEAMCOL[a.team]); h.append(el('b', null, a.code), el('span', null, a.team + ' · อันดับ ' + rank + ' จาก ' + agents.length + ' คน'));
     b.appendChild(h);
     const k = el('div', 'pop-k');
-    [['ยอดขายสะสม', fmt(a.sale) + ' ฿'], ['เป้าถึงวันนี้', fmt(a.target * WD) + ' ฿'], ['% เป้า', a.pct.toFixed(1) + '%'], ['AOV', fmt(a.aov) + (a.aov < AOV_MIN ? ' (ต้อง 2,300)' : ' ✓')]].forEach(([l, v]) => { const d = el('div'); d.append(el('label', null, l), el('b', null, v)); k.appendChild(d); });
+    [['ยอดขายสะสม', fmt(a.sale) + ' ฿'], ['เป้าถึงวันนี้', fmt(a.target * WD) + ' ฿'], ['% เป้า', a.pct.toFixed(1) + '%'], ['AOV' + (a.aov < AOV_MIN ? ' · ต้อง ≥ 2,300' : ''), fmt(a.aov) + (a.aov < AOV_MIN ? '' : ' ✓')]].forEach(([l, v], i) => { const d = el('div'); d.append(el('label', null, l), el('b', i === 3 && a.aov < AOV_MIN ? 'low' : null, v)); k.appendChild(d); });
     b.appendChild(k);
     const t = el('table', 'pop-t'), hr = el('tr'); ['กลุ่มรางวัล', 'เกณฑ์', 'ยอดที่ต้องมีถึงวันนี้', 'ขาดอีก'].forEach((x) => hr.appendChild(el('th', null, x))); t.appendChild(hr);
     [['BLIND BOX', 100], ['NORMAL', 110], ['TOP', 120]].forEach(([g, th]) => { const need = a.target * WD * th / 100, gap = need - a.sale; const r = el('tr'); const td0 = el('td'); const p = el('span', 'pill', g); p.style.setProperty('--c', COLORS[g]); td0.appendChild(p); r.append(td0, el('td', 'n', '≥ ' + th + '%'), el('td', 'n', fmt(need)), el('td', 'n ' + (gap <= 0 ? (a.aov < AOV_MIN ? 'w' : 'ok') : 'p'), gap <= 0 ? (a.aov < AOV_MIN ? 'ถึงแล้ว · รอ AOV' : 'ถึงแล้ว ✓') : fmt(gap) + ' ฿')); t.appendChild(r); });
