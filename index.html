@@ -349,6 +349,18 @@ body.lastcall .fx-top,body.lastcall .fx-th{filter:hue-rotate(-28deg) saturate(1.
 .ann-fx i{position:absolute;top:-4vh;width:1.2vh;height:2.2vh;border-radius:2px;animation:fall 3s linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 @media (prefers-reduced-motion:reduce){.ann-fx,.lc-banner{animation:none}td.blink::after{animation:none;opacity:1}}
+.fc{gap:2vh}
+.fc .fx-table{margin-top:.5vh}
+.fc .fx-th,.fc .fx-tr{grid-template-columns:1.05fr 1.3fr 1fr 1.25fr .95fr 1.45fr}
+.fc .fx-tr{max-height:8.2vh}
+.fc .fx-row .flap{--fh:5.2vh;--ff:3.1vh}
+.fc .fx-cell.fc-team{border-left:5px solid var(--tc)}
+.fc .fc-warn .flap .fsz{color:#ff8fb6 !important}
+.fc .fc-empty{font-size:3vh;color:#a6a296}
+.fx-sdot.fc-blink{animation:blinkd 1.2s ease-in-out infinite}
+.fids .fx-right{display:flex !important;flex-direction:column;align-items:flex-end;gap:.3vh;position:relative}
+.fids .fx-right .fx-fs{position:absolute;right:100%;top:50%;transform:translateY(-50%);margin-right:2.4vh;white-space:nowrap}
+.fids .fx-cd{grid-column:auto}
 </style>
 </head>
 <body>
@@ -396,10 +408,12 @@ body.lastcall .fx-top,body.lastcall .fx-th{filter:hue-rotate(-28deg) saturate(1.
         </div>
       </div>
     </section>
-    <section class="slide" id="near-slide">
-      <div class="bd-head"><div class="bd-title"><b>FINAL CALL</b><i>อีกนิดเดียวก็ผ่านเกณฑ์</i></div></div>
-      <div class="sub">ทำได้ 85–99.9% ของเป้า หรือถึงเป้าแล้วแต่ AOV ยังไม่ถึง 2,300 บาท</div>
-      <table class="l2"><thead><tr><th>รหัส</th><th>ทีม</th><th>% เป้า</th><th>AOV</th><th>ยอดที่ยังขาด (บาท)</th><th>สถานะ</th></tr></thead><tbody id="near"></tbody></table>
+    <section class="slide fids fc" id="near-slide">
+      <div class="bd-head"><div class="bd-title"><b>FINAL CALL</b><i>ใกล้ขึ้นเครื่องแล้ว ทำได้ 85–99.9% หรือรอแค่ AOV ถึง 2,300</i></div></div>
+      <section class="fx-panel fx-table">
+        <div class="fx-th"><div>FLIGHT <small>รหัส</small></div><div>TEAM <small>ทีม</small></div><div>% TARGET <small>% เป้า</small></div><div>REMAINING <small>ยังขาด (บาท)</small></div><div>AOV</div><div>STATUS <small>สถานะ</small></div></div>
+        <div id="fc-rows" class="fx-rows"></div>
+      </section>
     </section>
   </div>
   <div class="foot" id="dots"></div>
@@ -493,9 +507,27 @@ for (let p = 0; p * PER < agents.length; p++) {
   sec.appendChild(cols);
   nearSlide.parentNode.insertBefore(sec, nearSlide);
 }
-const near = agents.filter((a) => a.status === 'AOV ไม่ถึง' || (a.pct >= 85 && a.pct < 100)).slice(0, 10);
-if (!near.length) { const tr = el('tr'), td = el('td', 'empty', 'ตอนนี้ยังไม่มี'); td.colSpan = 6; tr.appendChild(td); $('near').appendChild(tr); }
-near.forEach((a) => $('near').appendChild(row([[a.code], [a.team], [a.pct.toFixed(1) + '%'], [fmt(a.aov)], [fmt(a.gap)]], a)));
+const near = agents.filter((a) => a.status === 'AOV ไม่ถึง' || (a.pct >= 85 && a.pct < 100)).sort((x, y) => (x.status === 'AOV ไม่ถึง') - (y.status === 'AOV ไม่ถึง') || y.pct - x.pct).slice(0, 10);
+function renderFinal() {
+  const rows = $('fc-rows'); rows.replaceChildren();
+  if (!near.length) { const r = el('div', 'fx-tr'); r.appendChild(el('div', 'fx-cell fc-empty', 'ตอนนี้ยังไม่มีคนในกลุ่มนี้')); rows.appendChild(r); return; }
+  near.forEach((a, i) => {
+    const r = el('div', 'fx-tr'); const cells = [0,1,2,3,4,5].map(() => el('div', 'fx-cell')); const strips = cells.map(() => el('div', 'flap-strip fx-row'));
+    const aovLow = a.status === 'AOV ไม่ถึง';
+    const [st, col] = aovLow ? ['ดัน AOV', '#ff5c9a'] : a.pct >= 95 ? ['FINAL CALL', '#f0ad36'] : a.pct >= 90 ? ['ใกล้ผ่านเกณฑ์', '#f5c518'] : ['เร่งอีกนิด', '#df8b6f'];
+    cells.forEach((c, k) => { if (k === 5) { const d = el('span', 'fx-sdot' + (aovLow || a.pct >= 95 ? ' fc-blink' : '')); d.style.setProperty('--c', col); c.appendChild(d); } c.appendChild(strips[k]); });
+    cells[1].style.setProperty('--tc', TEAMCOL[a.team]); cells[1].classList.add('fc-team');
+    r.append(...cells); rows.appendChild(r);
+    const d = 150 + i * 90;
+    addFlaps(strips[0], a.code.toUpperCase(), d);
+    addFlaps(strips[1], a.team, d + 60);
+    addFlaps(strips[2], a.pct.toFixed(1) + '%', d + 120);
+    addFlaps(strips[3], aovLow ? '—' : fmt(a.gap), d + 180);
+    addFlaps(strips[4], fmt(a.aov), d + 240);
+    addFlaps(strips[5], st, d + 300);
+    if (aovLow) strips[4].classList.add('fc-warn');
+  });
+}
 
 const GATE = {'Awesome':'AWE','Infinity':'INF','Wealthy':'WLT','Super-rich':'SRH','Speed One':'SPD'};
 const CLS = {'TOP':['TOP','#f5c518'],'NORMAL':['NORMAL','#ff8a50'],'BLIND BOX':['BLIND BOX','#2ed3b7'],'AOV ไม่ถึง':['AOV LOW','#ff5c9a'],'ยังไม่ถึง':['—','#777']};
@@ -584,6 +616,7 @@ function go(i) {
   slides.forEach((s, j) => s.classList.toggle('on', j === idx));
   if (slides[idx].querySelector('#teams')) race();
   if (idx === 0) renderBoard();
+  if (slides[idx].id === 'near-slide') renderFinal();
   document.body.classList.add('airport');
   document.body.classList.toggle('fidsmode', idx === 0);
   document.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === idx));
