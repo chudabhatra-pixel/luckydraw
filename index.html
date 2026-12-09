@@ -147,6 +147,23 @@ body.airport::before{content:'';position:fixed;inset:0;pointer-events:none;backg
 #teams .finish{width:0;background:none;border-left:3px dashed rgba(255,215,106,.85)}
 #teams .finishlab{background:#1a1440;color:#ffd76a;border-color:rgba(255,215,106,.5)}
 #teams .pos{border-radius:999px}
+
+/* unified board look for all slides */
+.slide .bd-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f5c518;padding-bottom:1vh}
+body.airport table th{font-family:'Kanit',sans-serif;color:#f5c518;letter-spacing:.02em;font-weight:500;border-bottom:2px solid rgba(245,197,24,.6)}
+body.airport table td{border-bottom:none;background:linear-gradient(180deg,#1d1d20 0 49.5%,#161618 50.5% 100%);border-top:3px solid #0b0c0f;font-family:'Roboto Mono','Kanit',ui-monospace,monospace;color:#f5e9c8}
+body.airport table td:first-child{border-radius:6px 0 0 6px}
+body.airport table td:last-child{border-radius:0 6px 6px 0}
+body.airport table td:nth-child(3){font-family:'Kanit',sans-serif}
+body.airport .rank{color:#f5c518}
+body.airport .pill{border-radius:4px;background:transparent;color:var(--c);padding:.15em .3em;font-family:'Kanit',sans-serif;font-size:.7em;letter-spacing:.02em}
+body.airport .pill::before{content:'';display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--c);box-shadow:0 0 .6em var(--c);margin-right:.5em;vertical-align:middle}
+body.airport .sub{color:rgba(255,255,255,.6)}
+body.airport .dot.on{background:#f5c518;box-shadow:0 0 12px rgba(245,197,24,.8)}
+body.airport .bar{background:linear-gradient(90deg,#f5c518,#ffb347)}
+
+body.airport table.l2{font-size:min(1.45vw,2.75vh)}
+body.airport table.l2 td{padding:.26em .6em}
 </style>
 </head>
 <body>
@@ -175,12 +192,12 @@ body.airport::before{content:'';position:fixed;inset:0;pointer-events:none;backg
       <div class="bd-foot" id="bd-foot"></div>
     </section>
     <section class="slide">
-      <h2>✈ SPV Flight Path: ทีมไหนถึงเป้าหมายก่อน</h2>
+      <div class="bd-head"><div class="bd-title"><b>SPV FLIGHT PATH</b><i>ทีมไหนถึงเป้าหมายก่อน</i></div></div>
       <div class="sub">ปลายทางคือ 100% ของเป้าทีม และลูกทีมผ่านเกณฑ์อย่างน้อยครึ่งทีม = SPV ผ่านเกณฑ์รับสิทธิ์</div>
       <div class="teams" id="teams"></div>
     </section>
     <section class="slide" id="near-slide">
-      <h2>🔥 อีกนิดเดียวก็ได้ตั๋ว!</h2>
+      <div class="bd-head"><div class="bd-title"><b>FINAL CALL</b><i>อีกนิดเดียวก็ผ่านเกณฑ์</i></div></div>
       <div class="sub">ทำได้ 85–99.9% ของเป้า หรือถึงเป้าแล้วแต่ AOV ยังไม่ถึง 2,300 บาท</div>
       <table class="l2"><thead><tr><th>รหัส</th><th>ทีม</th><th>% เป้า</th><th>AOV</th><th>ยอดที่ยังขาด (บาท)</th><th>สถานะ</th></tr></thead><tbody id="near"></tbody></table>
     </section>
@@ -243,7 +260,7 @@ const PER = 26, HALF = 13, nearSlide = $('near-slide');
 for (let p = 0; p * PER < agents.length; p++) {
   const part = agents.slice(p * PER, (p + 1) * PER);
   const sec = el('section', 'slide'); sec.dataset.dur = '20000';
-  sec.appendChild(el('h2', null, '🏆 อันดับ agent ทั้งหมด (' + (p * PER + 1) + '–' + (p * PER + part.length) + ' จาก ' + agents.length + ' คน)'));
+  { const hd = el('div', 'bd-head'), tt = el('div', 'bd-title'); tt.append(el('b', null, 'ALL AGENTS'), el('i', null, 'อันดับทั้งหมด ' + (p * PER + 1) + '–' + (p * PER + part.length) + ' จาก ' + agents.length + ' คน')); hd.appendChild(tt); sec.appendChild(hd); }
   const cols = el('div', 'cols');
   [part.slice(0, HALF), part.slice(HALF)].forEach((chunk, c) => {
     if (!chunk.length) return;
@@ -322,7 +339,7 @@ function go(i) {
   slides.forEach((s, j) => s.classList.toggle('on', j === idx));
   if (slides[idx].querySelector('#teams')) race();
   if (idx === 0) renderBoard();
-  document.body.classList.toggle('airport', idx === 0);
+  document.body.classList.add('airport');
   document.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === idx));
   const dur = Number(slides[idx].dataset.dur) || 15000;
   bar.style.transitionDuration = dur + 'ms';
