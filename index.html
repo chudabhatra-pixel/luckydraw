@@ -657,7 +657,7 @@ function renderBoard() {
     const g = el('div', 'fx-g fx-g2'); g.style.setProperty('--c', col);
     const n = el('div', 'flap-strip'); const t = el('div', 'fx-gt');
     t.append(el('b', null, lab), el('span', null, prize));
-    g.append(n, t); foot.appendChild(g); addFlaps(n, String(count(k)).padStart(2, '0'), 900 + i * 120);
+    g.append(n, t); foot.appendChild(g); addFlaps(n, count(k) + ' คน', 900 + i * 120);
   });
 }
 const tickClock = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); $('fx-clock').textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
