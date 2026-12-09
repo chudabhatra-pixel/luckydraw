@@ -420,6 +420,7 @@ body.lastcall .fx-top,body.lastcall .fx-th{filter:hue-rotate(-28deg) saturate(1.
 .bar.run{width:100% !important;transform:scaleX(1);transition-property:transform !important;transition-timing-function:linear !important}
 .car,#teams .car{filter:none !important}
 #teams .trail{box-shadow:none !important}
+.fids .fx-g2 .flap .fsz .unit{font-size:2vh;color:#fff;font-weight:500;margin-left:.45em}
 </style>
 </head>
 <body>
@@ -664,7 +665,7 @@ function renderBoard() {
     const g = el('div', 'fx-g fx-g2'); g.style.setProperty('--c', col);
     const n = el('div', 'flap-strip'); const t = el('div', 'fx-gt');
     t.append(el('b', null, lab), el('span', null, prize));
-    g.append(n, t); foot.appendChild(g); addFlaps(n, count(k) + ' คน', 900 + i * 120);
+    g.append(n, t); foot.appendChild(g); addFlaps(n, String(count(k)), 900 + i * 120); { const z = n.querySelector('.fsz'); if (z) z.appendChild(el('small', 'unit', 'คน')); }
   });
 }
 const tickClock = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); $('fx-clock').textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
