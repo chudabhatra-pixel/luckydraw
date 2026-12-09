@@ -339,6 +339,7 @@ const WD = DATA.wd, AOV_MIN = 2300;
 const COLORS = {'TOP':'#ffc83d','NORMAL':'#ff8a50','BLIND BOX':'#2ed3b7','AOV ไม่ถึง':'#ff5c9a','ยังไม่ถึง':'rgba(255,255,255,.35)'};
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const by = new Map(DATA.sales.map((s) => [s.code, s]));
+const TEAM_TGT = {'Awesome':140000,'Infinity':127500,'Wealthy':120000,'Super-rich':87500,'Speed One':37500}; // fixed team targets per day (unchanged when members resign)
 const agents = DATA.targets.map((t) => {
   const s = by.get(t.code) || {sale:0, approved:0, aov:0};
   const avg = s.sale / WD, pct = t.target ? Math.round(avg / t.target * 1000) / 10 : 0;
@@ -356,7 +357,7 @@ const TEAMCOL = {'Awesome':'#e8112d','Infinity':'#00c2b2','Wealthy':'#ff8a00','S
 const carSvg = (c) => '<svg class="car" viewBox="0 0 100 60" aria-hidden="true"><path d="M96 30c0-3-4-5-9-5H62L42 3h-9l10 22H20L12 13H5l5 17-5 17h7l8-12h23L33 57h9l20-22h25c5 0 9-2 9-5z" fill="' + c + '"/><path d="M96 30c0-3-4-5-9-5H62v10h25c5 0 9-2 9-5z" fill="#fff" opacity=".25"/><circle cx="80" cy="28" r="1.6" fill="#fff"/><circle cx="74" cy="28" r="1.6" fill="#fff"/><circle cx="68" cy="28" r="1.6" fill="#fff"/></svg>';
 const teamStats = ['Awesome','Infinity','Wealthy','Super-rich','Speed One'].map((team) => {
   const rows = agents.filter((a) => a.team === team);
-  const sale = rows.reduce((x, a) => x + a.sale, 0), target = rows.reduce((x, a) => x + a.target, 0);
+  const sale = rows.reduce((x, a) => x + a.sale, 0), target = TEAM_TGT[team] || rows.reduce((x, a) => x + a.target, 0);
   const pct = target ? Math.round(sale / WD / target * 1000) / 10 : 0;
   const passed = rows.filter((a) => ['TOP','NORMAL','BLIND BOX'].includes(a.status)).length;
   return {team, pct, passed, n: rows.length, ok: pct >= 100 && passed * 2 >= rows.length};
@@ -447,7 +448,7 @@ function renderBoard() {
   const lg = document.querySelector('.logo'); if (lg && !$('fx-logo').src) $('fx-logo').src = lg.src;
   $('fx-asof').textContent = 'ข้อมูล ณ ' + DATA.asOf;
   addFlaps($('fx-total'), fmt(total), 100);
-  { const tgt = agents.reduce((x, a) => x + a.target, 0), tp = tgt ? total / WD / tgt * 100 : 0;
+  { const tgt = Object.values(TEAM_TGT).reduce((x, v) => x + v, 0), tp = tgt ? total / WD / tgt * 100 : 0;
     let mwd = 0; for (let d = 1; d <= 31; d++) if (new Date(2026, 11, d).getDay() !== 0) mwd++;
     addFlaps($('fx-avg'), fmt(total / WD), 200); addFlaps($('fx-tp'), tp.toFixed(1) + '%', 350); addFlaps($('fx-wd'), WD + '/' + mwd, 500);
     const pf = $('fx-pfill'); pf.style.width = '0%'; pf.style.background = tp >= 100 ? '#2ed3b7' : '#f5c518'; setTimeout(() => { pf.style.width = Math.min(tp, 100) + '%'; }, 300);
@@ -457,7 +458,7 @@ function renderBoard() {
   const rows = $('fx-rows'); rows.replaceChildren();
   ['Awesome','Infinity','Wealthy','Super-rich','Speed One'].map((team) => {
     const rs = agents.filter((a) => a.team === team);
-    const sale = rs.reduce((x, a) => x + a.sale, 0), target = rs.reduce((x, a) => x + a.target, 0);
+    const sale = rs.reduce((x, a) => x + a.sale, 0), target = TEAM_TGT[team] || rs.reduce((x, a) => x + a.target, 0);
     const pct = target ? Math.round(sale / WD / target * 1000) / 10 : 0;
     const passed = rs.filter((a) => ['TOP','NORMAL','BLIND BOX'].includes(a.status)).length;
     return {team, sale, pct, passed, n: rs.length, ok: pct >= 100 && passed * 2 >= rs.length};
