@@ -136,6 +136,17 @@ body.airport{background:#0b0c0f}
 body.airport .fx{opacity:0}
 body.airport::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(245,197,24,.07),transparent 60%),radial-gradient(ellipse at 50% 120%,rgba(255,255,255,.04),transparent 60%)}
 #bd-asof{display:none}
+
+/* flight path theme for team slide */
+#teams .track{background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.07));box-shadow:none;border-radius:999px;overflow:visible}
+#teams .track::before{height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 10px,transparent 10px 22px)}
+#teams .track::after{width:min(1.1vw,2vh);height:min(1.1vw,2vh);top:50%;left:0;transform:translate(-50%,-50%);border-radius:50%;background:var(--tc);opacity:1;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+#teams .trail{top:50%;bottom:auto;height:min(.55vw,1vh);margin-top:calc(min(.55vw,1vh) / -2);border-radius:99px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18) 40%,rgba(255,255,255,.75));box-shadow:0 0 14px rgba(255,255,255,.35)}
+#teams .trail::after{display:none}
+#teams .car{width:min(5vw,9vh);transform:translate(-55%,-50%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+#teams .finish{width:0;background:none;border-left:3px dashed rgba(255,215,106,.85)}
+#teams .finishlab{background:#1a1440;color:#ffd76a;border-color:rgba(255,215,106,.5)}
+#teams .pos{border-radius:999px}
 </style>
 </head>
 <body>
@@ -164,8 +175,8 @@ body.airport::before{content:'';position:fixed;inset:0;pointer-events:none;backg
       <div class="bd-foot" id="bd-foot"></div>
     </section>
     <section class="slide">
-      <div style="display:flex;align-items:center;gap:1.4vw"><h2>🏁 SPV Grand Prix: ทีมไหนเข้าเส้นชัยก่อน</h2><div class="lights" id="lights"><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="sub">ทีมถึง 100% ของเป้า และลูกทีมได้ตั๋วอย่างน้อยครึ่งทีม = SPV ได้ตั๋ว 🏆</div>
+      <h2>✈ SPV Flight Path: ทีมไหนถึงเป้าหมายก่อน</h2>
+      <div class="sub">ปลายทางคือ 100% ของเป้าทีม และลูกทีมผ่านเกณฑ์อย่างน้อยครึ่งทีม = SPV ผ่านเกณฑ์รับสิทธิ์</div>
       <div class="teams" id="teams"></div>
     </section>
     <section class="slide" id="near-slide">
@@ -197,7 +208,7 @@ $('asof').textContent = 'ข้อมูล ณ ' + DATA.asOf;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const XMAX = 120;
 const TEAMCOL = {'Awesome':'#e8112d','Infinity':'#00c2b2','Wealthy':'#ff8a00','Super-rich':'#2f6bff','Speed One':'#c8d400'};
-const carSvg = (c) => '<svg class="car" viewBox="0 0 120 40" aria-hidden="true"><path d="M6 24h10l6-6h30l8-8h22l6 8h18l8 4v8H6z" fill="' + c + '"/><path d="M60 10h22l4 8H54z" fill="#111" opacity=".75"/><rect x="2" y="12" width="12" height="4" rx="1" fill="' + c + '"/><rect x="104" y="22" width="14" height="4" rx="1" fill="#222"/><circle cx="24" cy="32" r="8" fill="#111"/><circle cx="24" cy="32" r="3.5" fill="#777"/><circle cx="96" cy="32" r="8" fill="#111"/><circle cx="96" cy="32" r="3.5" fill="#777"/><path d="M30 24h46" stroke="#fff" stroke-width="2" opacity=".7"/></svg>';
+const carSvg = (c) => '<svg class="car" viewBox="0 0 100 60" aria-hidden="true"><path d="M96 30c0-3-4-5-9-5H62L42 3h-9l10 22H20L12 13H5l5 17-5 17h7l8-12h23L33 57h9l20-22h25c5 0 9-2 9-5z" fill="' + c + '"/><path d="M96 30c0-3-4-5-9-5H62v10h25c5 0 9-2 9-5z" fill="#fff" opacity=".25"/><circle cx="80" cy="28" r="1.6" fill="#fff"/><circle cx="74" cy="28" r="1.6" fill="#fff"/><circle cx="68" cy="28" r="1.6" fill="#fff"/></svg>';
 const teamStats = ['Awesome','Infinity','Wealthy','Super-rich','Speed One'].map((team) => {
   const rows = agents.filter((a) => a.team === team);
   const sale = rows.reduce((x, a) => x + a.sale, 0), target = rows.reduce((x, a) => x + a.target, 0);
@@ -214,18 +225,18 @@ teamStats.forEach((t, i) => {
   tr.append(trail, fin); tr.insertAdjacentHTML('beforeend', carSvg(TEAMCOL[t.team]));
   tr.dataset.w = w;
   const v = el('div', 'val', t.pct.toFixed(1) + '%');
-  if (t.ok) v.appendChild(el('span', 'flag', 'SPV ได้ตั๋ว'));
-  v.appendChild(el('small', i === 0 ? null : 'gap', i === 0 ? 'นำอยู่ · ได้ตั๋ว ' + t.passed + '/' + t.n + ' คน' : 'ตามหลัง ' + (leader - t.pct).toFixed(1) + '% · ได้ตั๋ว ' + t.passed + '/' + t.n));
-  r.append(el('div', 'pos', 'P' + (i + 1)), el('div', 'name', t.team), tr, v);
+  if (t.ok) v.appendChild(el('span', 'flag', 'SPV ผ่านเกณฑ์'));
+  v.appendChild(el('small', i === 0 ? null : 'gap', i === 0 ? 'นำอยู่ · ผ่านเกณฑ์ ' + t.passed + '/' + t.n + ' คน' : 'ตามหลัง ' + (leader - t.pct).toFixed(1) + '% · ผ่านเกณฑ์ ' + t.passed + '/' + t.n));
+  r.append(el('div', 'pos', '#' + (i + 1)), el('div', 'name', t.team), tr, v);
   $('teams').appendChild(r);
 });
-const fl = document.querySelector('#teams .track'); if (fl) { const lab = el('div', 'finishlab', '🏁 100%'); lab.style.left = (100 / XMAX * 100) + '%'; lab.style.top = '-3.2vh'; fl.parentNode.style.position = 'relative'; fl.style.overflow = 'visible'; const holder = fl; holder.appendChild(lab); }
+const fl = document.querySelector('#teams .track'); if (fl) { const lab = el('div', 'finishlab', '📍 ปลายทาง 100%'); lab.style.left = (100 / XMAX * 100) + '%'; lab.style.top = '-3.2vh'; fl.parentNode.style.position = 'relative'; fl.style.overflow = 'visible'; const holder = fl; holder.appendChild(lab); }
 function race() {
   const tracks = document.querySelectorAll('#teams .track');
-  const lights = $('lights'); lights.classList.remove('go'); void lights.offsetWidth; lights.classList.add('go');
+  
   tracks.forEach((tr) => { const t = tr.querySelector('.trail'), c = tr.querySelector('.car'); t.style.transition = c.style.transition = 'none'; t.style.width = '0%'; c.style.left = '0%'; });
   void document.body.offsetWidth;
-  setTimeout(() => tracks.forEach((tr, i) => { const t = tr.querySelector('.trail'), c = tr.querySelector('.car'); t.style.transition = c.style.transition = ''; setTimeout(() => { t.style.width = tr.dataset.w + '%'; c.style.left = tr.dataset.w + '%'; }, i * 90); }), 900);
+  setTimeout(() => tracks.forEach((tr, i) => { const t = tr.querySelector('.trail'), c = tr.querySelector('.car'); t.style.transition = c.style.transition = ''; setTimeout(() => { t.style.width = tr.dataset.w + '%'; c.style.left = tr.dataset.w + '%'; }, i * 90); }), 300);
 }
 const row = (cells, a) => { const tr = el('tr'); cells.forEach(([t, c]) => tr.appendChild(el('td', c || '', t))); const td = el('td'), p = el('span', 'pill', a.status); p.style.setProperty('--c', COLORS[a.status]); if (a.status === 'ยังไม่ถึง') p.style.color = '#fff'; td.appendChild(p); tr.appendChild(td); return tr; };
 const PER = 26, HALF = 13, nearSlide = $('near-slide');
