@@ -241,6 +241,26 @@ body.airport table td.rank,body.airport .rank{font-family:'Kanit',sans-serif;fon
 .fids h1{letter-spacing:.06em !important}
 .fids .fx-th,.fids .fx-right,.fids .fx-g,.fids .fx-g b,.fids #fx-clock{letter-spacing:.03em !important}
 .fids .flap{font-weight:700}
+.fids .flap ::after,.fids .flap::after{font-family:'Kanit','Leelawadee UI','Tahoma',sans-serif !important;font-weight:600}
+
+/* new flip style: one card per value, flips as a whole */
+.fids .flap{width:auto !important;flex:0 0 auto !important;border-radius:8px !important;background:#0d0e0d !important;border:1px solid #3d3c35 !important}
+.fids .flap .fsz{display:block;visibility:hidden;font-size:var(--ff);line-height:var(--fh);padding:0 .45em;white-space:nowrap;font-weight:600}
+.fids .flap .ft,.fids .flap .flt{border-radius:8px 8px 0 0}
+.fids .flap .fb,.fids .flap .flb{border-radius:0 0 8px 8px}
+.fids .flap .ft::after,.fids .flap .fb::after,.fids .flap .flt::after,.fids .flap .flb::after{white-space:nowrap;text-align:center}
+.fids .flap .ft::after,.fids .flap .flt::after{color:#fff}
+.fids .flap .fb::after,.fids .flap .flb::after{color:#f1eee6}
+.fids .flap .hinge{height:1px;opacity:.7}
+.fids .fx-row .flap .hinge,.fids .fx-foot .flap .hinge,.fids .fx-mid .flap .hinge{display:none}
+.fids .fx-row .flap .ft,.fids .fx-foot .flap .ft,.fids .fx-mid .flap .ft{border-bottom-color:transparent !important}
+.fids .fx-row .flap .fb,.fids .fx-foot .flap .fb,.fids .fx-mid .flap .fb{border-top-color:transparent !important}
+.fids .fx-row .flap :is(.ft,.fb,.flt,.flb),.fids .fx-foot .flap :is(.ft,.fb,.flt,.flb),.fids .fx-mid .flap :is(.ft,.fb,.flt,.flb){background:#101110 !important}
+.fids .flap :is(.ft,.fb,.flt,.flb)::after{text-shadow:none !important}
+.fids .flap .fsz{visibility:visible;color:#fff;font-weight:600;position:relative;z-index:1;min-width:1ch;text-align:center}
+.fids .flap .ft,.fids .flap .fb{display:none !important}
+.fids .flap{background:#111211 !important}
+.fids .flap.flipping .flt,.fids .flap.flipping .flb{z-index:4}
 </style>
 </head>
 <body>
@@ -379,19 +399,18 @@ function makeFlap() {
 function setFlap(f, ch) {
   const c = ch === ' ' ? ' ' : ch, q = (k) => f.querySelector('.' + k);
   q('flt').dataset.char = q('ft').dataset.char; q('flb').dataset.char = c;
-  if (still) { q('ft').dataset.char = c; q('fb').dataset.char = c; return; }
+  if (still) { q('ft').dataset.char = c; q('fb').dataset.char = c; const z = f.querySelector('.fsz'); if (z) z.textContent = c; return; }
   f.classList.remove('flipping'); void f.offsetWidth; f.classList.add('flipping');
-  setTimeout(() => { q('ft').dataset.char = c; q('fb').dataset.char = c; f.classList.remove('flipping'); }, 410);
+  setTimeout(() => { q('ft').dataset.char = c; q('fb').dataset.char = c; const z = f.querySelector('.fsz'); if (z) z.textContent = c; f.classList.remove('flipping'); }, 410);
 }
+function scramble(v) { return [...v].map((c) => /[0-9]/.test(c) ? String((Math.random() * 10) | 0) : /[A-Z]/.test(c) ? String.fromCharCode(65 + ((Math.random() * 26) | 0)) : c).join(''); }
 function addFlaps(host, value, delay = 0) {
-  host.replaceChildren(); const fl = [];
-  [...String(value)].forEach((ch) => { if (ch === ',') { host.appendChild(el('span', 'flap-sp')); return; } const f = makeFlap(); host.appendChild(f); fl.push([f, ch]); });
-  fl.forEach(([f, ch], i) => {
-    if (still) { setFlap(f, ch); return; }
-    let spins = 2 + Math.floor(Math.random() * 3);
-    const spin = () => { if (spins-- > 0) { setFlap(f, CHARS[(Math.random() * CHARS.length) | 0]); setTimeout(spin, 420); } else setFlap(f, ch); };
-    setTimeout(spin, delay + i * 72);
-  });
+  host.replaceChildren(); const v = String(value);
+  const f = makeFlap(); f.prepend(el('span', 'fsz', ' '.repeat(v.length))); host.appendChild(f);
+  if (still) { setFlap(f, v); return; }
+  let spins = 3;
+  const spin = () => { if (spins-- > 0) { setFlap(f, scramble(v)); setTimeout(spin, 430); } else setFlap(f, v); };
+  setTimeout(spin, delay);
 }
 function renderBoard() {
   const lg = document.querySelector('.logo'); if (lg && !$('fx-logo').src) $('fx-logo').src = lg.src;
