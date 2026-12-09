@@ -407,6 +407,13 @@ body.lastcall .fx-top,body.lastcall .fx-th{filter:hue-rotate(-28deg) saturate(1.
 .fids .fx-heropanel::after{display:none !important}
 .fids .fx-heropanel{background:linear-gradient(145deg,#22221e,#171714) !important}
 #fx-total .flap .fsz{text-shadow:0 0 1vh rgba(255,200,80,.4) !important}
+.fids .fx-foot{flex:0 0 10vh !important;grid-template-columns:repeat(3,1fr) !important;gap:1.6vh !important}
+.fids .fx-g2{display:flex;align-items:center;gap:1.4vh;padding:0 1.4vh !important;border-top:4px solid var(--c);border-radius:8px;letter-spacing:0 !important}
+.fids .fx-g2 .flap{--fh:5.4vh !important;--ff:3.6vh !important}
+.fids .fx-g2 .flap .fsz{color:var(--c) !important}
+.fx-gt{display:flex;flex-direction:column;gap:.4vh;min-width:0}
+.fids .fx-gt b{font-size:2.2vh !important;color:var(--c);letter-spacing:0 !important;white-space:nowrap}
+.fx-gt span{font-size:2vh;color:#c9c5b8;line-height:1.3}
 </style>
 </head>
 <body>
@@ -646,11 +653,11 @@ function renderBoard() {
     addFlaps(strips[4], t.ok ? 'ผ่านเกณฑ์' : t.pct >= 90 ? 'ใกล้ผ่านเกณฑ์' : 'ยังไม่ผ่าน', d + 490);
   });
   const foot = $('fx-foot'); foot.replaceChildren();
-  [['TOP','≥ 120%','#f5c518'],['NORMAL','110–119.9%','#ff8a50'],['BLIND BOX','100–109.9%','#2ed3b7'],['AOV ไม่ถึง','ถึงเป้า AOV ต่ำ','#ff5c9a']].forEach(([k, rg, col], i) => {
-    const g = el('div', 'fx-g'); g.style.setProperty('--c', col);
-    const d = el('span', 'fx-sdot'); const n = el('div', 'flap-strip'); const t = el('div');
-    t.append(el('b', null, k === 'AOV ไม่ถึง' ? 'AOV LOW' : k), el('br'), document.createTextNode(rg));
-    g.append(d, n, t); foot.appendChild(g); addFlaps(n, String(count(k)).padStart(2, '0'), 900 + i * 120);
+  [['TOP','TOP · ≥ 120%','ลุ้น iPad 11 / Xiaomi Pad Mini (2 รางวัล)','#f5c518'],['NORMAL','NORMAL · 110–119.9%','เครื่องฟอกอากาศ / หม้อทอด (3 รางวัล)','#ff8a50'],['BLIND BOX','BLIND BOX · 100–109.9%','เงินสด + ของรางวัล (14 รางวัล)','#2ed3b7']].forEach(([k, lab, prize, col], i) => {
+    const g = el('div', 'fx-g fx-g2'); g.style.setProperty('--c', col);
+    const n = el('div', 'flap-strip'); const t = el('div', 'fx-gt');
+    t.append(el('b', null, lab), el('span', null, prize));
+    g.append(n, t); foot.appendChild(g); addFlaps(n, String(count(k)).padStart(2, '0'), 900 + i * 120);
   });
 }
 const tickClock = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); $('fx-clock').textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
