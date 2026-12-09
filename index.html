@@ -435,7 +435,7 @@ function renderBoard() {
     addFlaps(strips[1], fmt(t.sale), d + 130);
     addFlaps(strips[2], t.pct.toFixed(1) + '%', d + 250);
     addFlaps(strips[3], t.passed + '/' + t.n, d + 370);
-    addFlaps(strips[4], t.ok ? 'PASSED' : t.pct >= 90 ? 'NEAR' : 'BEHIND', d + 490);
+    addFlaps(strips[4], t.ok ? 'ผ่านเกณฑ์' : t.pct >= 90 ? 'ใกล้ผ่านเกณฑ์' : 'ยังไม่ผ่าน', d + 490);
   });
   const foot = $('fx-foot'); foot.replaceChildren();
   [['TOP','≥ 120%','#f5c518'],['NORMAL','110–119.9%','#ff8a50'],['BLIND BOX','100–109.9%','#2ed3b7'],['AOV ไม่ถึง','ถึงเป้า AOV ต่ำ','#ff5c9a']].forEach(([k, rg, col], i) => {
