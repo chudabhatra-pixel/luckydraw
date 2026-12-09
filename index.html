@@ -374,8 +374,8 @@ body.lastcall .fx-top,body.lastcall .fx-th{filter:hue-rotate(-28deg) saturate(1.
 #fx-total .flap{background:linear-gradient(180deg,#2a2109,#120e04) !important;border-color:#8a6a1c !important;box-shadow:0 0 3vh rgba(255,196,60,.25),inset 0 1px 0 #ffe59a33 !important}
 #fx-total .flap .fsz{color:#ffd76a !important;text-shadow:0 0 1.6vh rgba(255,200,80,.55);font-weight:700 !important}
 .fx-cur{color:#ffd76a !important;text-shadow:0 0 1.4vh rgba(255,200,80,.5)}
-#fx-total .flap::before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,240,190,.28) 50%,transparent 65%);background-size:250% 100%;animation:shine 4.5s ease-in-out infinite;border-radius:8px}
-@keyframes shine{0%{background-position:130% 0}60%,100%{background-position:-130% 0}}
+#fx-total .flap::before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,240,190,.28) 50%,transparent 65%);background-size:250% 100%;background-repeat:no-repeat;background-position:130% 0;animation:shine 1.4s ease-out 1.8s 1 both;border-radius:8px}
+@keyframes shine{from{background-position:130% 0}to{background-position:-130% 0}}
 /* tappable */
 .tap{cursor:pointer}
 .tap:hover{filter:brightness(1.18)}
@@ -404,6 +404,9 @@ body.lastcall .fx-top,body.lastcall .fx-th{filter:hue-rotate(-28deg) saturate(1.
 .pop-t td.n{text-align:right !important;font-variant-numeric:tabular-nums}.pop-t td.g{color:rgba(255,255,255,.55)}.pop-t td.p{color:#ffd76a}.pop-t td.ok{color:#2ed3b7}.pop-t td.w{color:#ff8fb6}
 .pop-hint{margin-top:2vh;font-size:1.7vh;color:rgba(255,255,255,.45);text-align:center}
 @media (prefers-reduced-motion:reduce){#fx-total .flap::before{animation:none;display:none}.slide.on .cols.two tbody tr{animation:none}}
+.fids .fx-heropanel::after{display:none !important}
+.fids .fx-heropanel{background:linear-gradient(145deg,#22221e,#171714) !important}
+#fx-total .flap .fsz{text-shadow:0 0 1vh rgba(255,200,80,.4) !important}
 </style>
 </head>
 <body>
