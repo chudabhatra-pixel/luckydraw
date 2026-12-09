@@ -115,7 +115,8 @@ td{padding:.32em .6em;text-align:right;border-bottom:1px solid rgba(255,255,255,
 @keyframes flapflip{0%{transform:perspective(200px) rotateX(0)}50%{transform:perspective(200px) rotateX(-70deg);filter:brightness(.6)}100%{transform:perspective(200px) rotateX(0)}}
 .fl-row.big{font-size:min(3.6vw,6.6vh)}
 .bd-table{display:flex;flex-direction:column;gap:.55vh;flex:1;min-height:0}
-.bd-tr{display:grid;grid-template-columns:4% 14% 16% 16% 20% 1fr;align-items:center;gap:1vw;font-size:min(1.55vw,2.85vh)}
+.bd-tr{display:grid;grid-template-columns:18% 19% 15% 13% 11% 1fr;align-items:center;gap:1vw;font-size:min(1.75vw,3.2vh)}
+#bd-rows{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:.8vh}
 .bd-th{font-family:'Roboto Mono',ui-monospace,monospace;font-size:min(.95vw,1.8vh);color:#f5c518;letter-spacing:.1em}
 .bd-th small{font-family:'Kanit',sans-serif;letter-spacing:0;color:rgba(255,255,255,.55);margin-left:.6em}
 .bd-tr .rank{font-family:'Roboto Mono',ui-monospace,monospace;color:#f5c518;font-weight:700;text-align:right}
@@ -148,16 +149,16 @@ body.airport::before{content:'';position:fixed;inset:0;pointer-events:none;backg
   <div class="stage">
     <section class="slide on board" id="board">
       <div class="bd-head">
-        <div class="bd-title"><span class="bd-plane">✈</span><b>DEPARTURES</b><i>ขาออก · Resell MTD</i></div>
+        <div class="bd-title"><b>SALES BOARD</b><i>ยอดขาย Resell สะสม ธันวาคม 2026</i></div>
         <div class="bd-clock"><span id="bd-time">--:--</span><small id="bd-asof"></small></div>
       </div>
       <div class="bd-top">
         <div class="bd-cell"><label>ยอดขายรวม (บาท)</label><div class="fl-row big" id="bd-total"></div></div>
-        <div class="bd-cell"><label>ได้ตั๋วแล้ว</label><div class="fl-row big" id="bd-tickets"></div></div>
-        <div class="bd-cell"><label>AOV เฉลี่ย</label><div class="fl-row big" id="bd-aov"></div></div>
+        <div class="bd-cell"><label>ผ่านเกณฑ์รับสิทธิ์ (คน)</label><div class="fl-row big" id="bd-tickets"></div></div>
+        <div class="bd-cell"><label>AOV เฉลี่ย (บาท)</label><div class="fl-row big" id="bd-aov"></div></div>
       </div>
       <div class="bd-table">
-        <div class="bd-tr bd-th"><span>#</span><span>FLIGHT<small>รหัส</small></span><span>GATE<small>ทีม</small></span><span>% TARGET<small>% เป้า</small></span><span>CLASS<small>กลุ่ม</small></span><span>REMARK<small>สถานะ</small></span></div>
+        <div class="bd-tr bd-th"><span>TEAM<small>ทีม</small></span><span>SALES MTD<small>ยอดขายสะสม</small></span><span>DAILY AVG<small>เฉลี่ยต่อวัน</small></span><span>% TARGET<small>% เป้าทีม</small></span><span>QUALIFIED<small>ผ่านเกณฑ์</small></span><span>SPV STATUS<small>สถานะ SPV</small></span></div>
         <div id="bd-rows"></div>
       </div>
       <div class="bd-foot" id="bd-foot"></div>
@@ -272,20 +273,25 @@ function renderBoard() {
   flapRow($('bd-aov'), fmt(orders ? total / orders : 0));
   $('bd-asof').textContent = 'ข้อมูล ณ ' + DATA.asOf;
   const rows = $('bd-rows'); rows.replaceChildren();
-  agents.slice(0, 12).forEach((a, i) => {
+  ['Awesome','Infinity','Wealthy','Super-rich','Speed One'].map((team) => {
+    const rs = agents.filter((a) => a.team === team);
+    const sale = rs.reduce((x, a) => x + a.sale, 0), target = rs.reduce((x, a) => x + a.target, 0);
+    const pct = target ? Math.round(sale / WD / target * 1000) / 10 : 0;
+    const passed = rs.filter((a) => ['TOP','NORMAL','BLIND BOX'].includes(a.status)).length;
+    return {team, sale, avg: sale / WD, pct, passed, n: rs.length, ok: pct >= 100 && passed * 2 >= rs.length};
+  }).sort((x, y) => y.pct - x.pct).forEach((t, i) => {
     const r = el('div', 'bd-tr');
-    const rk = el('span', 'rank', String(i + 1).padStart(2, '0'));
-    const code = el('span', 'fl-row'), gate = el('span', 'fl-row'), pct = el('span', 'fl-row'), cls = el('span', 'cls'), rm = el('span', 'rmk ' + remark(a)[1]);
-    const [lab, col] = CLS[a.status]; cls.style.setProperty('--c', col);
-    const lamp = el('i', 'lamp'); const cf = el('span', 'fl-row'); cls.append(lamp, cf);
-    const rf = el('span', 'fl-row'); rm.appendChild(rf);
-    r.append(rk, code, gate, pct, cls, rm); rows.appendChild(r);
-    const d = i * 90;
-    flapRow(code, a.code.toUpperCase(), {delay: d});
-    flapRow(gate, GATE[a.team] || a.team, {delay: d + 40});
-    flapRow(pct, a.pct.toFixed(1).padStart(5, ' ') + '%', {delay: d + 80});
-    flapRow(cf, lab, {word: true, delay: d});
-    flapRow(rf, remark(a)[0], {word: true, delay: d + 120});
+    const tm = el('span', 'fl-row'), sl = el('span', 'fl-row'), av = el('span', 'fl-row'), pc = el('span', 'fl-row'), q = el('span', 'fl-row');
+    const st = el('span', 'cls'); st.style.setProperty('--c', t.ok ? '#2ed3b7' : t.pct >= 90 ? '#f5c518' : '#777');
+    const sf = el('span', 'fl-row'); st.append(el('i', 'lamp'), sf);
+    r.append(tm, sl, av, pc, q, st); rows.appendChild(r);
+    const d = i * 140;
+    flapRow(tm, t.team.toUpperCase(), {delay: d});
+    flapRow(sl, fmt(t.sale), {delay: d + 40});
+    flapRow(av, fmt(t.avg), {delay: d + 80});
+    flapRow(pc, t.pct.toFixed(1) + '%', {delay: d + 120});
+    flapRow(q, t.passed + '/' + t.n, {delay: d + 160});
+    flapRow(sf, t.ok ? 'ผ่านเกณฑ์ SPV' : t.pct >= 90 ? 'ใกล้ผ่านเกณฑ์' : 'ยังไม่ผ่าน', {word: true, delay: d});
   });
   const foot = $('bd-foot'); foot.replaceChildren();
   [['TOP','≥ 120%'],['NORMAL','110–119.9%'],['BLIND BOX','100–109.9%'],['AOV ไม่ถึง','ถึงเป้า AOV ต่ำ']].forEach(([k, r]) => {
