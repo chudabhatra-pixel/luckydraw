@@ -380,7 +380,7 @@ body.lastcall .fx-top,body.lastcall .fx-th{filter:hue-rotate(-28deg) saturate(1.
 .tap{cursor:pointer}
 .tap:hover{filter:brightness(1.18)}
 /* ALL AGENTS cascade */
-.slide.on .cols.two tbody tr{animation:rowin .45s ease-out both;animation-delay:var(--d,0s)}
+
 @keyframes rowin{from{opacity:0;transform:translateX(-1.2vw)}to{opacity:1;transform:none}}
 /* TODAY bars grow */
 .td-bar i{width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
@@ -403,7 +403,7 @@ body.lastcall .fx-top,body.lastcall .fx-th{filter:hue-rotate(-28deg) saturate(1.
 .pop-t td,.pop-t th{text-align:left !important}
 .pop-t td.n{text-align:right !important;font-variant-numeric:tabular-nums}.pop-t td.g{color:rgba(255,255,255,.55)}.pop-t td.p{color:#ffd76a}.pop-t td.ok{color:#2ed3b7}.pop-t td.w{color:#ff8fb6}
 .pop-hint{margin-top:2vh;font-size:1.7vh;color:rgba(255,255,255,.45);text-align:center}
-@media (prefers-reduced-motion:reduce){#fx-total .flap::before{animation:none;display:none}.slide.on .cols.two tbody tr{animation:none}}
+@media (prefers-reduced-motion:reduce){#fx-total .flap::before{animation:none;display:none}.slide.on .cols.two{animation:none}}
 .fids .fx-heropanel::after{display:none !important}
 .fids .fx-heropanel{background:linear-gradient(145deg,#22221e,#171714) !important}
 #fx-total .flap .fsz{text-shadow:0 0 1vh rgba(255,200,80,.4) !important}
@@ -414,10 +414,16 @@ body.lastcall .fx-top,body.lastcall .fx-th{filter:hue-rotate(-28deg) saturate(1.
 .fx-gt{display:flex;flex-direction:column;gap:.4vh;min-width:0}
 .fids .fx-gt b{font-size:2.2vh !important;color:var(--c);letter-spacing:0 !important;white-space:nowrap}
 .fx-gt span{font-size:2vh;color:#c9c5b8;line-height:1.3}
+.slide{transform:none !important;transition:opacity .6s ease !important;will-change:opacity}
+/* TV performance */
+.bar{width:100% !important;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+.bar.run{width:100% !important;transform:scaleX(1);transition-property:transform !important;transition-timing-function:linear !important}
+.car,#teams .car{filter:none !important}
+#teams .trail{box-shadow:none !important}
 </style>
 </head>
 <body>
-<div class="fx glow"></div><div class="fx dots"></div>
+
 
 <div class="app">
   <div class="top">
@@ -526,15 +532,16 @@ teamStats.forEach((t, i) => {
 const fl = document.querySelector('#teams .track'); if (fl) { const lab = el('div', 'finishlab', '📍 ปลายทาง 100%'); lab.style.left = (100 / XMAX * 100) + '%'; lab.style.top = '-3.2vh'; fl.parentNode.style.position = 'relative'; fl.style.overflow = 'visible'; const holder = fl; holder.appendChild(lab); }
 function race() {
   const tracks = document.querySelectorAll('#teams .track');
-  
-  tracks.forEach((tr) => { const t = tr.querySelector('.trail'), c = tr.querySelector('.car'); t.style.transition = c.style.transition = 'none'; t.style.width = '0%'; c.style.left = '0%'; });
+  tracks.forEach((tr) => { const t = tr.querySelector('.trail'), c = tr.querySelector('.car'); t.style.transition = c.style.transition = 'none'; t.style.width = '100%'; t.style.transformOrigin = '0 50%'; t.style.transform = 'scaleX(0)'; c.style.left = '0'; c.style.transform = 'translate(0px,-50%) translateX(-55%)'; });
   void document.body.offsetWidth;
-  setTimeout(() => tracks.forEach((tr, i) => { const t = tr.querySelector('.trail'), c = tr.querySelector('.car'); t.style.transition = c.style.transition = ''; setTimeout(() => { t.style.width = tr.dataset.w + '%'; c.style.left = tr.dataset.w + '%'; }, i * 90); }), 300);
+  setTimeout(() => tracks.forEach((tr, i) => { const t = tr.querySelector('.trail'), c = tr.querySelector('.car'), w = +tr.dataset.w, px = tr.clientWidth * w / 100;
+    const tf = 'transform 1.8s cubic-bezier(.15,.75,.2,1)'; t.style.transition = c.style.transition = tf;
+    setTimeout(() => { t.style.transform = 'scaleX(' + (w / 100) + ')'; c.style.transform = 'translate(' + px + 'px,-50%) translateX(-55%)'; }, i * 90); }), 300);
 }
 const row = (cells, a) => { const tr = el('tr'); cells.forEach(([t, c]) => tr.appendChild(el('td', c || '', t))); const td = el('td'), p = el('span', 'pill', a.status); p.style.setProperty('--c', COLORS[a.status]); if (a.status === 'ยังไม่ถึง') p.style.color = '#fff'; td.appendChild(p); tr.appendChild(td); return tr; };
 const NEXT = (a) => a.pct < 100 ? [100, 'BLIND BOX'] : a.pct < 110 ? [110, 'NORMAL'] : a.pct < 120 ? [120, 'TOP'] : null;
 function arow(a, rank) {
-  const tr = el('tr', 'tap'); tr.onclick = (e) => { e.stopPropagation(); agentPop(a, rank); }; tr.style.setProperty('--d', ((rank - 1) % 12) * 0.05 + 's');
+  const tr = el('tr', 'tap'); tr.onclick = (e) => { e.stopPropagation(); agentPop(a, rank); }; 
   [[String(rank), 'rank'], [a.code], [a.team], [fmt(a.sale), 'num'], [fmt(a.target * WD), 'num tg'], [a.pct.toFixed(1) + '%', 'num pc']].forEach(([t, c]) => tr.appendChild(el('td', c || '', t)));
   const td = el('td', 'st'), nx = NEXT(a);
   const nearNext = nx && nx[0] - a.pct <= 3;
