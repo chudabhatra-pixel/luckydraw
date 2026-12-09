@@ -6,7 +6,7 @@
 <meta http-equiv="refresh" content="600">
 <title>Enforte Lucky Draw ธ.ค. 2026 · ยอด Resell</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;700&family=Kanit:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#0a1235}
@@ -92,6 +92,49 @@ td{padding:.32em .6em;text-align:right;border-bottom:1px solid rgba(255,255,255,
 .dot.on{background:#ffd76a;box-shadow:0 0 12px rgba(255,215,106,.8)}
 .bar{position:fixed;left:0;bottom:0;height:4px;background:linear-gradient(90deg,#ffd76a,#ff6fa8);width:0;z-index:2}
 .bar.run{transition:width 15s linear;width:100%}
+
+.board{gap:1.6vh}
+.board .bd-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f5c518;padding-bottom:1vh}
+.bd-title{display:flex;align-items:baseline;gap:1vw}
+.bd-title b{font-family:'Roboto Mono',ui-monospace,monospace;font-size:min(3vw,5.4vh);letter-spacing:.12em;color:#f5c518}
+.bd-title i{font-style:normal;font-size:min(1.4vw,2.6vh);color:rgba(255,255,255,.75)}
+.bd-plane{font-size:min(2.6vw,4.8vh);color:#f5c518;display:inline-block;transform:rotate(-20deg)}
+.bd-clock{text-align:right;font-family:'Roboto Mono',ui-monospace,monospace}
+.bd-clock span{font-size:min(3vw,5.4vh);color:#f5e9c8;letter-spacing:.06em}
+.bd-clock small{display:block;font-family:'Kanit',sans-serif;font-size:min(.95vw,1.8vh);color:rgba(255,255,255,.6)}
+.bd-top{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:2vw}
+.bd-cell label{display:block;font-size:min(1.05vw,2vh);color:rgba(255,255,255,.65);margin-bottom:.5vh}
+.fl-row{display:flex;gap:.18vw}
+.fl{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:.68em;height:1.35em;padding:0 .06em;
+  font-family:'Roboto Mono',ui-monospace,monospace;font-weight:700;color:#f5e9c8;border-radius:.08em;
+  background:linear-gradient(180deg,#2a2a2a 0 49.5%,#1b1b1b 50.5% 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 .06em .12em rgba(0,0,0,.6)}
+.fl::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#000;opacity:.85}
+.fl.word{font-family:'Kanit',sans-serif;font-weight:600;padding:0 .4em;letter-spacing:.02em}
+.fl.blank{color:transparent}
+.fl.flip{animation:flapflip .09s linear}
+@keyframes flapflip{0%{transform:perspective(200px) rotateX(0)}50%{transform:perspective(200px) rotateX(-70deg);filter:brightness(.6)}100%{transform:perspective(200px) rotateX(0)}}
+.fl-row.big{font-size:min(3.6vw,6.6vh)}
+.bd-table{display:flex;flex-direction:column;gap:.55vh;flex:1;min-height:0}
+.bd-tr{display:grid;grid-template-columns:4% 14% 16% 16% 20% 1fr;align-items:center;gap:1vw;font-size:min(1.55vw,2.85vh)}
+.bd-th{font-family:'Roboto Mono',ui-monospace,monospace;font-size:min(.95vw,1.8vh);color:#f5c518;letter-spacing:.1em}
+.bd-th small{font-family:'Kanit',sans-serif;letter-spacing:0;color:rgba(255,255,255,.55);margin-left:.6em}
+.bd-tr .rank{font-family:'Roboto Mono',ui-monospace,monospace;color:#f5c518;font-weight:700;text-align:right}
+.lamp{display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-right:.45em;background:var(--c);box-shadow:0 0 .6em var(--c)}
+.cls{display:flex;align-items:center}
+.cls .fl.word{color:var(--c)}
+.rmk .fl.word{color:#f5e9c8}
+.rmk.call .fl.word{animation:blink 1.2s steps(2) infinite;color:#ff6b6b}
+@keyframes blink{50%{opacity:.35}}
+.bd-foot{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw;border-top:2px solid rgba(245,197,24,.6);padding-top:1.2vh}
+.bd-foot .g{display:flex;align-items:center;gap:.8vw;font-size:min(1.15vw,2.2vh);color:rgba(255,255,255,.8)}
+.bd-foot .g .fl-row{font-size:min(2.4vw,4.4vh)}
+@media (prefers-reduced-motion:reduce){.fl.flip{animation:none}.rmk.call .fl.word{animation:none}}
+
+body{transition:background-color .8s ease}
+body.airport{background:#0b0c0f}
+body.airport .fx{opacity:0}
+body.airport::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(245,197,24,.07),transparent 60%),radial-gradient(ellipse at 50% 120%,rgba(255,255,255,.04),transparent 60%)}
+#bd-asof{display:none}
 </style>
 </head>
 <body>
@@ -103,16 +146,21 @@ td{padding:.32em .6em;text-align:right;border-bottom:1px solid rgba(255,255,255,
     <div class="meta"><span id="asof"></span><button class="btn" id="fs">⛶ เต็มจอ</button></div>
   </div>
   <div class="stage">
-    <section class="slide on">
-      <h2>ยอด Resell รวมตั้งแต่ 1 ธ.ค. (บาท)</h2>
-      <div class="hero" id="total"></div>
-      <div class="sub">ได้ตั๋วลุ้นรางวัลแล้ว <b id="tickets"></b> จาก <b id="agents"></b> คน · AOV เฉลี่ย <b id="aov"></b> บาท · เฉลี่ยวันละ <b id="perday"></b> บาท</div>
-      <div class="grid">
-        <div class="tile" style="--c:#ffc83d"><div class="l">🥇 TOP · ≥ 120%</div><div class="n" id="n-top"></div><div class="l">iPad 11 / Xiaomi Pad Mini</div></div>
-        <div class="tile" style="--c:#ff8a50"><div class="l">🥈 NORMAL · 110–119.9%</div><div class="n" id="n-normal"></div><div class="l">เครื่องฟอกอากาศ / หม้อทอด</div></div>
-        <div class="tile" style="--c:#2ed3b7"><div class="l">🎁 BLIND BOX · 100–109.9%</div><div class="n" id="n-blind"></div><div class="l">เงินสด + ของรางวัล</div></div>
-        <div class="tile" style="--c:#ff5c9a"><div class="l">⚡ ถึงเป้าแต่ AOV ไม่ถึง</div><div class="n" id="n-aov"></div><div class="l">ดัน AOV อีกนิดได้ตั๋วเลย</div></div>
+    <section class="slide on board" id="board">
+      <div class="bd-head">
+        <div class="bd-title"><span class="bd-plane">✈</span><b>DEPARTURES</b><i>ขาออก · Resell MTD</i></div>
+        <div class="bd-clock"><span id="bd-time">--:--</span><small id="bd-asof"></small></div>
       </div>
+      <div class="bd-top">
+        <div class="bd-cell"><label>ยอดขายรวม (บาท)</label><div class="fl-row big" id="bd-total"></div></div>
+        <div class="bd-cell"><label>ได้ตั๋วแล้ว</label><div class="fl-row big" id="bd-tickets"></div></div>
+        <div class="bd-cell"><label>AOV เฉลี่ย</label><div class="fl-row big" id="bd-aov"></div></div>
+      </div>
+      <div class="bd-table">
+        <div class="bd-tr bd-th"><span>#</span><span>FLIGHT<small>รหัส</small></span><span>GATE<small>ทีม</small></span><span>% TARGET<small>% เป้า</small></span><span>CLASS<small>กลุ่ม</small></span><span>REMARK<small>สถานะ</small></span></div>
+        <div id="bd-rows"></div>
+      </div>
+      <div class="bd-foot" id="bd-foot"></div>
     </section>
     <section class="slide">
       <div style="display:flex;align-items:center;gap:1.4vw"><h2>🏁 SPV Grand Prix: ทีมไหนเข้าเส้นชัยก่อน</h2><div class="lights" id="lights"><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -145,12 +193,6 @@ const count = (st) => agents.filter((a) => a.status === st).length;
 const total = agents.reduce((x, a) => x + a.sale, 0), orders = agents.reduce((x, a) => x + a.approved, 0);
 const $ = (id) => document.getElementById(id);
 $('asof').textContent = 'ข้อมูล ณ ' + DATA.asOf;
-$('total').textContent = fmt(total);
-$('tickets').textContent = count('TOP') + count('NORMAL') + count('BLIND BOX');
-$('agents').textContent = agents.length;
-$('aov').textContent = fmt(orders ? total / orders : 0);
-$('perday').textContent = fmt(total / WD);
-$('n-top').textContent = count('TOP'); $('n-normal').textContent = count('NORMAL'); $('n-blind').textContent = count('BLIND BOX'); $('n-aov').textContent = count('AOV ไม่ถึง');
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const XMAX = 120;
 const TEAMCOL = {'Awesome':'#e8112d','Infinity':'#00c2b2','Wealthy':'#ff8a00','Super-rich':'#2f6bff','Speed One':'#c8d400'};
@@ -206,6 +248,54 @@ for (let p = 0; p * PER < agents.length; p++) {
 const near = agents.filter((a) => a.status === 'AOV ไม่ถึง' || (a.pct >= 85 && a.pct < 100)).slice(0, 10);
 if (!near.length) { const tr = el('tr'), td = el('td', 'empty', 'ตอนนี้ยังไม่มี'); td.colSpan = 6; tr.appendChild(td); $('near').appendChild(tr); }
 near.forEach((a) => $('near').appendChild(row([[a.code], [a.team], [a.pct.toFixed(1) + '%'], [fmt(a.aov)], [fmt(a.gap)]], a)));
+
+const GATE = {'Awesome':'AWE','Infinity':'INF','Wealthy':'WLT','Super-rich':'SRH','Speed One':'SPD'};
+const CLS = {'TOP':['TOP','#f5c518'],'NORMAL':['NORMAL','#ff8a50'],'BLIND BOX':['BLIND BOX','#2ed3b7'],'AOV ไม่ถึง':['AOV LOW','#ff5c9a'],'ยังไม่ถึง':['—','#777']};
+const remark = (a) => a.status === 'AOV ไม่ถึง' ? ['ดัน AOV', 'call'] : a.pct >= 100 ? ['BOARDING ✓', ''] : a.pct >= 90 ? ['FINAL CALL', 'call'] : ['DELAYED', ''];
+const CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ%.,/';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function flapRow(host, text, opts = {}) {
+  host.replaceChildren();
+  const cells = opts.word ? [text] : Array.from(text);
+  cells.forEach((ch, i) => {
+    const c = el('span', 'fl' + (opts.word ? ' word' : '') + (ch === ' ' ? ' blank' : ''), opts.word || still ? ch : ' ');
+    host.appendChild(c);
+    if (opts.word || still || ch === ' ') { if (opts.word && !still) { c.textContent = ''; setTimeout(() => { c.textContent = ch; c.classList.add('flip'); }, (opts.delay || 0) + 300 + Math.random() * 500); } return; }
+    let n = 6 + Math.floor(Math.random() * 10) + i * 2;
+    const tick = () => { c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip'); if (--n <= 0) { c.textContent = ch; return; } c.textContent = CHARS[(Math.random() * CHARS.length) | 0]; setTimeout(tick, 70); };
+    setTimeout(tick, (opts.delay || 0) + i * 25);
+  });
+}
+function renderBoard() {
+  flapRow($('bd-total'), fmt(total));
+  flapRow($('bd-tickets'), (count('TOP') + count('NORMAL') + count('BLIND BOX')) + '/' + agents.length);
+  flapRow($('bd-aov'), fmt(orders ? total / orders : 0));
+  $('bd-asof').textContent = 'ข้อมูล ณ ' + DATA.asOf;
+  const rows = $('bd-rows'); rows.replaceChildren();
+  agents.slice(0, 12).forEach((a, i) => {
+    const r = el('div', 'bd-tr');
+    const rk = el('span', 'rank', String(i + 1).padStart(2, '0'));
+    const code = el('span', 'fl-row'), gate = el('span', 'fl-row'), pct = el('span', 'fl-row'), cls = el('span', 'cls'), rm = el('span', 'rmk ' + remark(a)[1]);
+    const [lab, col] = CLS[a.status]; cls.style.setProperty('--c', col);
+    const lamp = el('i', 'lamp'); const cf = el('span', 'fl-row'); cls.append(lamp, cf);
+    const rf = el('span', 'fl-row'); rm.appendChild(rf);
+    r.append(rk, code, gate, pct, cls, rm); rows.appendChild(r);
+    const d = i * 90;
+    flapRow(code, a.code.toUpperCase(), {delay: d});
+    flapRow(gate, GATE[a.team] || a.team, {delay: d + 40});
+    flapRow(pct, a.pct.toFixed(1).padStart(5, ' ') + '%', {delay: d + 80});
+    flapRow(cf, lab, {word: true, delay: d});
+    flapRow(rf, remark(a)[0], {word: true, delay: d + 120});
+  });
+  const foot = $('bd-foot'); foot.replaceChildren();
+  [['TOP','≥ 120%'],['NORMAL','110–119.9%'],['BLIND BOX','100–109.9%'],['AOV ไม่ถึง','ถึงเป้า AOV ต่ำ']].forEach(([k, r]) => {
+    const g = el('div', 'g'), n = el('span', 'fl-row'), t = el('div'); const [lab, col] = CLS[k];
+    const lamp = el('i', 'lamp'); g.style.setProperty('--c', col); t.append(document.createTextNode(lab === 'AOV LOW' ? 'AOV LOW' : lab), el('br'), document.createTextNode(r));
+    g.append(lamp, n, t); foot.appendChild(g); flapRow(n, String(count(k)).padStart(2, '0'), {delay: 400});
+  });
+}
+const tickClock = () => { const d = new Date(); $('bd-time').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+tickClock(); setInterval(tickClock, 15000);
 const slides = Array.from(document.querySelectorAll('.slide'));
 slides.forEach((_, i) => { const d = el('div', 'dot'); d.onclick = () => go(i); $('dots').appendChild(d); });
 let idx = 0, timer = null;
@@ -214,7 +304,8 @@ function go(i) {
   idx = (i + slides.length) % slides.length;
   slides.forEach((s, j) => s.classList.toggle('on', j === idx));
   if (slides[idx].querySelector('#teams')) race();
-  document.body.classList.toggle('stage', idx === 0);
+  if (idx === 0) renderBoard();
+  document.body.classList.toggle('airport', idx === 0);
   document.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === idx));
   const dur = Number(slides[idx].dataset.dur) || 15000;
   bar.style.transitionDuration = dur + 'ms';
