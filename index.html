@@ -290,6 +290,9 @@ body.isfs .btn#fs,body.isfs .fx-fs{display:none}
 .cols.two table{font-size:min(1.45vw,2.85vh)}
 .cols.two td{padding:.22em .55em}
 .cols.two th,body.airport .cols.two th{font-size:.78em;padding:.35em .55em}
+#teams .rwy{position:absolute;left:2.2vh;top:50%;transform:translateY(-135%);font-size:2.1vh;color:rgba(255,255,255,.72);white-space:nowrap;z-index:1;font-variant-numeric:tabular-nums}
+#teams .rwy b{color:#fff;font-weight:700;font-size:1.15em}
+#teams .rwy b.tg{color:#ffd76a}
 </style>
 </head>
 <body>
@@ -363,7 +366,7 @@ const teamStats = ['Awesome','Infinity','Wealthy','Super-rich','Speed One'].map(
   const sale = rows.reduce((x, a) => x + a.sale, 0), target = TEAM_TGT[team] || rows.reduce((x, a) => x + a.target, 0);
   const pct = target ? Math.round(sale / WD / target * 1000) / 10 : 0;
   const passed = rows.filter((a) => ['TOP','NORMAL','BLIND BOX'].includes(a.status)).length;
-  return {team, pct, passed, n: rows.length, ok: pct >= 100 && passed * 2 >= rows.length};
+  return {team, pct, passed, n: rows.length, avg: sale / WD, target, ok: pct >= 100 && passed * 2 >= rows.length};
 }).sort((a, b) => b.pct - a.pct);
 const leader = teamStats[0].pct;
 teamStats.forEach((t, i) => {
@@ -373,6 +376,7 @@ teamStats.forEach((t, i) => {
   fin.style.left = (100 / XMAX * 100) + '%';
   tr.append(trail, fin); tr.insertAdjacentHTML('beforeend', carSvg(TEAMCOL[t.team]));
   tr.dataset.w = Math.min(w, 94);
+  { const rl = el('div', 'rwy'); rl.append(el('span', null, 'เฉลี่ย/วัน '), el('b', null, fmt(t.avg)), el('span', null, ' / เป้า '), el('b', 'tg', fmt(t.target))); tr.appendChild(rl); }
   const v = el('div', 'val', t.pct.toFixed(1) + '%');
   if (t.ok) v.appendChild(el('span', 'flag', 'SPV ผ่านเกณฑ์'));
   v.appendChild(el('small', i === 0 ? null : 'gap', i === 0 ? 'นำอยู่ · ผ่านเกณฑ์ ' + t.passed + '/' + t.n + ' คน' : 'ตามหลัง ' + (leader - t.pct).toFixed(1) + '% · ผ่านเกณฑ์ ' + t.passed + '/' + t.n));
