@@ -261,6 +261,13 @@ body.airport table td.rank,body.airport .rank{font-family:'Kanit',sans-serif;fon
 .fids .flap .ft,.fids .flap .fb{display:none !important}
 .fids .flap{background:#111211 !important}
 .fids .flap.flipping .flt,.fids .flap.flipping .flb{z-index:4}
+.fids .fx-heropanel{display:grid !important;grid-template-columns:auto 1fr;align-items:center;gap:4vh}
+.fx-hr{display:grid;grid-template-columns:repeat(3,1fr);column-gap:4vh;row-gap:1.6vh;position:relative;z-index:1;border-left:1px solid #3d3c35;padding-left:4vh}
+.fx-st .fx-mlabel{margin-bottom:.6vh}
+.fx-prog{grid-column:1/-1}
+.fx-pbar{position:relative;height:1.4vh;border-radius:99px;background:#2a2a26;overflow:hidden}
+.fx-pbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.fx-plab{display:flex;justify-content:space-between;margin-top:.7vh;font-size:1.5vh;color:#a6a296}
 </style>
 </head>
 <body>
@@ -278,7 +285,13 @@ body.airport table td.rank,body.airport .rank{font-family:'Kanit',sans-serif;fon
         <div class="fx-right"><div class="fx-live"><span class="fx-dot"></span><span id="fx-asof"></span></div><div id="fx-clock">00:00:00</div></div>
       </header>
       <section class="fx-hero">
-        <div class="fx-panel fx-heropanel"><div class="fx-eyebrow">ยอดขายรวม (บาท)</div><div class="fx-total"><span class="fx-cur">฿</span><div id="fx-total" class="flap-strip fx-large"></div></div></div>
+        <div class="fx-panel fx-heropanel"><div class="fx-hl"><div class="fx-eyebrow">ยอดขายรวม (บาท)</div><div class="fx-total"><span class="fx-cur">฿</span><div id="fx-total" class="flap-strip fx-large"></div></div></div>
+          <div class="fx-hr">
+            <div class="fx-st"><div class="fx-mlabel">เฉลี่ยต่อวัน (บาท)</div><div id="fx-avg" class="flap-strip fx-mid"></div></div>
+            <div class="fx-st"><div class="fx-mlabel">% เป้ารวมทุกทีม</div><div id="fx-tp" class="flap-strip fx-mid"></div></div>
+            <div class="fx-st"><div class="fx-mlabel">วันทำงาน</div><div id="fx-wd" class="flap-strip fx-mid"></div></div>
+            <div class="fx-prog"><div class="fx-pbar"><i id="fx-pfill"></i><b></b></div><div class="fx-plab"><span id="fx-ptxt"></span><span>เป้า 100%</span></div></div>
+          </div></div>
         <aside class="fx-panel fx-meta"><div><div class="fx-mlabel">ผ่านเกณฑ์รับสิทธิ์ (คน)</div><div id="fx-q" class="flap-strip fx-mid"></div></div><div class="fx-rule"></div><div><div class="fx-mlabel">AOV เฉลี่ย (บาท)</div><div id="fx-aov" class="flap-strip fx-mid"></div></div></aside>
       </section>
       <section class="fx-panel fx-table">
@@ -416,6 +429,11 @@ function renderBoard() {
   const lg = document.querySelector('.logo'); if (lg && !$('fx-logo').src) $('fx-logo').src = lg.src;
   $('fx-asof').textContent = 'ข้อมูล ณ ' + DATA.asOf;
   addFlaps($('fx-total'), fmt(total), 100);
+  { const tgt = agents.reduce((x, a) => x + a.target, 0), tp = tgt ? total / WD / tgt * 100 : 0;
+    let mwd = 0; for (let d = 1; d <= 31; d++) if (new Date(2026, 11, d).getDay() !== 0) mwd++;
+    addFlaps($('fx-avg'), fmt(total / WD), 200); addFlaps($('fx-tp'), tp.toFixed(1) + '%', 350); addFlaps($('fx-wd'), WD + '/' + mwd, 500);
+    const pf = $('fx-pfill'); pf.style.width = '0%'; pf.style.background = tp >= 100 ? '#2ed3b7' : '#f5c518'; setTimeout(() => { pf.style.width = Math.min(tp, 100) + '%'; }, 300);
+    $('fx-ptxt').textContent = 'ยอดเฉลี่ยรายวัน เทียบเป้ารวม ' + tp.toFixed(1) + '%'; }
   addFlaps($('fx-q'), (count('TOP') + count('NORMAL') + count('BLIND BOX')) + '/' + agents.length, 300);
   addFlaps($('fx-aov'), fmt(orders ? total / orders : 0), 500);
   const rows = $('fx-rows'); rows.replaceChildren();
