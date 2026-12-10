@@ -506,29 +506,29 @@ if (window.top === window && !/[?&](inner|noshell)=?/.test(location.search)) {
   st.textContent = 'html,body{margin:0;height:100%;background:#151411;overflow:hidden}#inner{position:fixed;inset:0;width:100%;height:100%;border:0}#pv{position:fixed;inset:0;width:100%;height:100%;background:#000;object-fit:contain;z-index:5;display:none}#pv.on{display:block}#sh{position:fixed;right:2vw;bottom:3vh;z-index:6;padding:1vh 1.6vw;border-radius:99px;background:rgba(0,0,0,.7);color:#fff;font:2vh Kanit,Tahoma,sans-serif;display:none}#sh.on{display:block}';
   document.head.appendChild(st);
   const fr = document.createElement('iframe'); fr.id = 'inner'; fr.allow = 'autoplay; fullscreen'; fr.src = location.pathname + '?inner=1' + location.hash;
-  const pv = document.createElement('video'); pv.id = 'pv'; pv.src = 'promo.mp4'; pv.playsInline = true; pv.preload = 'auto';
-  const bgm = document.createElement('audio'); bgm.id = 'bgm'; bgm.src = 'bgm.m4a'; bgm.loop = true; bgm.preload = 'auto'; bgm.volume = 0.55;
+  const pv = document.createElement('video'); pv.id = 'pv'; pv.src = 'promo.mp4'; pv.playsInline = true; pv.preload = 'auto'; pv.muted = true;
+  const bgm = document.createElement('audio'); bgm.id = 'bgm'; bgm.src = 'bgm.m4a'; bgm.loop = true; bgm.preload = 'auto'; bgm.volume = 0.85;
   const sh = document.createElement('div'); sh.id = 'sh'; sh.textContent = '🔇 กด OK หรือคลิกที่จอ 1 ครั้ง เพื่อเปิดเสียงเพลง';
   document.body.append(fr, pv, bgm, sh);
   let soundOK = false, inPromo = false;
   const send = (m) => { try { fr.contentWindow.postMessage(m, '*'); } catch (e) {} };
-  const playBgm = () => { if (soundOK && !inPromo) bgm.play().catch(() => {}); };
+  const playBgm = () => { if (soundOK) bgm.play().catch(() => {}); };
   const hint = () => sh.classList.toggle('on', !soundOK);
-  const endPromo = () => { if (!inPromo) return; inPromo = false; pv.pause(); pv.classList.remove('on'); send({t: 'promoEnd'}); playBgm(); };
+  const endPromo = () => { if (!inPromo) return; inPromo = false; pv.pause(); pv.classList.remove('on'); send({t: 'promoEnd'}); };
   pv.addEventListener('ended', endPromo);
   const fs = (toggle) => { const d = document.documentElement; if (!document.fullscreenElement) (d.requestFullscreen || d.webkitRequestFullscreen || function(){}).call(d); else if (toggle && document.exitFullscreen) document.exitFullscreen(); };
   document.addEventListener('fullscreenchange', () => send({t: 'fsState', on: !!document.fullscreenElement}));
   addEventListener('message', (e) => {
     const m = e.data || {};
-    if (m.t === 'gesture') { if (!soundOK) { soundOK = true; hint(); if (inPromo) { pv.muted = false; pv.play().catch(() => {}); } else playBgm(); } }
+    if (m.t === 'gesture') { if (!soundOK) { soundOK = true; hint(); playBgm(); } }
     else if (m.t === 'fs') fs(false);
     else if (m.t === 'fsToggle') fs(true);
     else if (m.t === 'promo') {
-      inPromo = true; bgm.pause(); pv.currentTime = 0; pv.muted = !soundOK; pv.classList.add('on');
+      inPromo = true; pv.currentTime = 0; pv.muted = true; pv.classList.add('on');
       const p = pv.play(); if (p && p.catch) p.catch(() => { pv.muted = true; pv.play().catch(() => endPromo()); });
     } else if (m.t === 'promoStop') endPromo();
   });
-  const g = () => { if (!soundOK) { soundOK = true; hint(); if (inPromo) { pv.muted = false; pv.play().catch(() => {}); } else playBgm(); } fs(false); };
+  const g = () => { if (!soundOK) { soundOK = true; hint(); playBgm(); } fs(false); };
   document.addEventListener('click', g); document.addEventListener('keydown', g);
   hint();
   bgm.play().then(() => { soundOK = true; hint(); }).catch(() => {});
