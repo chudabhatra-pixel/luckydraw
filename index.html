@@ -600,6 +600,7 @@ body.fidsmode::before{opacity:1 !important}
 .inc2 .row.hl{background:url(incentive/row.svg) center/100% 100% no-repeat !important;filter:drop-shadow(0 0 1.2vh var(--hc)) brightness(1.06)}
 .inc2 .lh{padding:0 2.4vw 1vh}
 /* Canva image slides with motion */
+.slide.off{display:none !important}
 .slide.incv{position:fixed;inset:0;z-index:14;padding:0;gap:0;overflow:hidden;background:#1a0d06;display:grid;place-items:center}
 .incv .kb{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;transform-origin:50% 45%;will-change:transform}
 .incv img{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -629,7 +630,7 @@ body.fidsmode::before{opacity:1 !important}
 @media (prefers-reduced-motion:reduce){.inc *,.inc *::after{animation-duration:.01s !important;animation-iteration-count:1 !important}}
 .slide.promo{position:fixed;inset:0;z-index:15;background:#000;padding:0;gap:0}
 .slide.promo video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
-.snd-hint{position:absolute;right:2vw;bottom:3vh;padding:1vh 1.6vw;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font-size:2vh;display:none}
+.snd-hint{visibility:hidden !important;position:absolute;right:2vw;bottom:3vh;padding:1vh 1.6vw;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font-size:2vh;display:none}
 .snd-hint.on{display:block}
 </style>
 </head>
@@ -678,28 +679,27 @@ body.fidsmode::before{opacity:1 !important}
         </div>
       </div>
     </section>
-    <section class="slide fids fc" id="near-slide">
+    <section class="slide fids fc off" id="near-slide">
       <div class="bd-head"><div class="bd-title"><b>FINAL CALL</b><i>ใกล้ขึ้นเครื่องแล้ว ทำได้ 85–99.9% หรือรอแค่ AOV ถึง 2,300</i></div></div>
       <section class="fx-panel fx-table">
         <div class="fx-th"><div>รหัส TMS</div><div>TEAM <small>ทีม</small></div><div>% TARGET <small>% เป้า</small></div><div>REMAINING <small>ยังขาด (บาท)</small></div><div>AOV</div><div>STATUS <small>สถานะ</small></div></div>
         <div id="fc-rows" class="fx-rows"></div>
       </section>
     </section>
-    <section class="slide incv" id="inc1" data-dur="22000"><div class="kb">
+    <section class="slide incv off" id="inc1" data-dur="22000"><div class="kb">
       <img src="incentive/inc_oct_1.jpg" alt="Resell Incentive October 2026 Top 3">
       <i class="glow" style="left:9.8%;top:21.5%"></i><i class="glow g2" style="left:5.1%;top:32.5%"></i>
       <i class="ring" style="left:26%;top:53%"></i><i class="ring" style="left:50%;top:52%"></i><i class="ring" style="left:73.2%;top:53%"></i>
       <div class="vdust"></div><i class="comet c1"></i><i class="comet c2"></i><div class="vconf"></div><div class="vshine"></div>
     </div></section>
-    <section class="slide incv" id="inc2" data-dur="20000"><div class="kb">
+    <section class="slide incv off" id="inc2" data-dur="20000"><div class="kb">
       <img src="incentive/inc_oct_2.jpg" alt="Resell Incentive October 2026 rank 4-10">
       <i class="hl"></i>
       <div class="vdust"></div><i class="comet c1"></i><div class="vconf"></div><div class="vshine"></div>
     </div></section>
     <section class="slide promo" id="promo-slide" data-dur="137500">
       <video id="promo-v" src="promo.mp4" playsinline preload="metadata"></video>
-      <div class="snd-hint" id="snd-hint">🔇 กด OK หรือคลิกที่จอ 1 ครั้ง เพื่อเปิดเสียง</div>
-    </section>
+    <div class="snd-hint" id="snd-hint"></div></section>
   </div>
   <div class="foot" id="dots"></div>
 </div>
@@ -718,13 +718,11 @@ if (window.top === window && !/[?&](inner|noshell)=?/.test(location.search)) {
   document.head.appendChild(st);
   const fr = document.createElement('iframe'); fr.id = 'inner'; fr.allow = 'autoplay; fullscreen'; fr.src = location.pathname + '?inner=1' + location.hash;
   const pv = document.createElement('video'); pv.id = 'pv'; pv.src = 'promo.mp4'; pv.playsInline = true; pv.preload = 'auto'; pv.muted = true;
-  const bgm = document.createElement('audio'); bgm.id = 'bgm'; bgm.src = 'bgm.m4a'; bgm.loop = true; bgm.preload = 'auto'; bgm.volume = 0.85;
-  const sh = document.createElement('div'); sh.id = 'sh'; sh.textContent = '🔇 กด OK หรือคลิกที่จอ 1 ครั้ง เพื่อเปิดเสียงเพลง';
-  document.body.append(fr, pv, bgm, sh);
+  document.body.append(fr, pv);
   let soundOK = false, inPromo = false;
   const send = (m) => { try { fr.contentWindow.postMessage(m, '*'); } catch (e) {} };
-  const playBgm = () => { if (soundOK) bgm.play().catch(() => {}); };
-  const hint = () => sh.classList.toggle('on', !soundOK);
+  const playBgm = () => {};
+  const hint = () => {};
   const endPromo = () => { if (!inPromo) return; inPromo = false; pv.pause(); pv.classList.remove('on'); send({t: 'promoEnd'}); };
   pv.addEventListener('ended', endPromo);
   const fs = (toggle) => { const d = document.documentElement; if (!document.fullscreenElement) (d.requestFullscreen || d.webkitRequestFullscreen || function(){}).call(d); else if (toggle && document.exitFullscreen) document.exitFullscreen(); };
@@ -742,7 +740,6 @@ if (window.top === window && !/[?&](inner|noshell)=?/.test(location.search)) {
   const g = () => { if (!soundOK) { soundOK = true; hint(); playBgm(); } fs(false); };
   document.addEventListener('click', g); document.addEventListener('keydown', g);
   hint();
-  bgm.play().then(() => { soundOK = true; hint(); }).catch(() => {});
   throw new Error('shell-ready');
 }
 </script>
@@ -940,7 +937,7 @@ function renderBoard() {
 }
 const tickClock = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); $('fx-clock').textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
 tickClock(); setInterval(tickClock, 1000);
-const slides = Array.from(document.querySelectorAll('.slide'));
+const slides = Array.from(document.querySelectorAll('.slide:not(.off)'));
 slides.forEach((_, i) => { const d = el('div', 'dot'); d.onclick = () => go(i); $('dots').appendChild(d); });
 let idx = 0, timer = null;
 const bar = $('bar');
@@ -1243,10 +1240,10 @@ function agentPop(a, rank) {
 let soundOK = false;
 function playPromo() {
   if (INNER) return;
-  const v = $('promo-v'); v.muted = !soundOK; $('snd-hint').classList.toggle('on', !soundOK);
+  const v = $('promo-v'); v.muted = true; $('snd-hint').classList.toggle('on', !soundOK);
   const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; $('snd-hint').classList.add('on'); v.play().catch(() => {}); });
 }
-const unlockSound = () => { toShell({t: 'gesture'}); if (INNER) return; if (soundOK) return; soundOK = true; const v = $('promo-v'); $('snd-hint').classList.remove('on'); if (slides[idx].id === 'promo-slide') { v.muted = false; v.play().catch(() => {}); } };
+const unlockSound = () => { toShell({t: 'gesture'}); if (INNER) return; if (soundOK) return; soundOK = true; const v = $('promo-v'); $('snd-hint').classList.remove('on'); if (slides[idx].id === 'promo-slide') { v.muted = true; v.play().catch(() => {}); } };
 document.addEventListener('click', unlockSound, true); document.addEventListener('keydown', unlockSound, true);
 function toggleFs() { if (INNER) { toShell({t: 'fsToggle'}); return; } const d = document.documentElement; if (!document.fullscreenElement) { (d.requestFullscreen || d.webkitRequestFullscreen || function(){}).call(d); } else { document.exitFullscreen && document.exitFullscreen(); } }
 $('fs').addEventListener('click', toggleFs);
