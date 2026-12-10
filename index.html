@@ -428,6 +428,8 @@ body.airport::before,body.fidsmode::before{display:none !important}
 .slide.on{transition:opacity .8s ease .55s !important}
 #fx-total .flap:not(.fxin)::before{animation:none}
 body.fidsmode::before{opacity:1 !important}
+.slide.promo{position:fixed;inset:0;z-index:15;background:#000;padding:0;gap:0}
+.slide.promo iframe{width:100%;height:100%;border:0;display:block;background:#000;pointer-events:none}
 </style>
 </head>
 <body>
@@ -481,6 +483,9 @@ body.fidsmode::before{opacity:1 !important}
         <div class="fx-th"><div>รหัส TMS</div><div>TEAM <small>ทีม</small></div><div>% TARGET <small>% เป้า</small></div><div>REMAINING <small>ยังขาด (บาท)</small></div><div>AOV</div><div>STATUS <small>สถานะ</small></div></div>
         <div id="fc-rows" class="fx-rows"></div>
       </section>
+    </section>
+    <section class="slide promo" id="promo-slide" data-dur="137500">
+      <iframe id="promo-f" title="Enforte Lucky Draw Dec 2026 · คลิปประกาศ" tabindex="-1"></iframe>
     </section>
   </div>
   <div class="foot" id="dots"></div>
@@ -696,6 +701,9 @@ function go(i) {
   if (slides[idx].querySelector('#teams')) race();
   if (idx === 0) { if (!boardBuilt) { renderBoard(); boardBuilt = true; } else replay(slides[0]); playBoard(); }
   if (slides[idx].id === 'near-slide') { if (!finalBuilt) { renderFinal(); finalBuilt = true; } else replay(slides[idx]); }
+  { const pf = $('promo-f'), onP = slides[idx].id === 'promo-slide'; clearTimeout(window.__pT);
+    if (onP) { pf.src = 'about:blank'; window.__pT = setTimeout(() => { pf.src = 'promo.html'; }, 500); }
+    else if (pf.getAttribute('src') && pf.getAttribute('src') !== 'about:blank') window.__pT = setTimeout(() => { pf.src = 'about:blank'; }, 700); }
   document.body.classList.add('airport');
   const toFids = idx === 0; clearTimeout(fsT);
   if (!document.body.classList.contains('fidsmode') && !toFids) {} else fsT = setTimeout(() => document.body.classList.toggle('fidsmode', toFids), document.body.classList.contains('fidsmode') === toFids ? 0 : 580);
