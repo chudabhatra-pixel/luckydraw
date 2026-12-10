@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="600">
 <title>ENFORTE LUCKY DRAW DECEMBER 2026 · TEAM RESELL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;700&family=Kanit:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
@@ -702,7 +701,9 @@ function playBoard() {
 }
 function replay(sec) { const fs = sec.querySelectorAll('.flap.fxin'); fs.forEach((f) => f.classList.remove('fxin')); void sec.offsetWidth; fs.forEach((f) => f.classList.add('fxin')); }
 let boardBuilt = false, finalBuilt = false, fsT = null;
+const LOADED_AT = Date.now();
 function go(i) {
+  if (Date.now() - LOADED_AT > 10 * 60 * 1000 && ((i + slides.length) % slides.length) === 0 && !$('pop').classList.contains('on')) { location.reload(); return; }
   idx = (i + slides.length) % slides.length;
   for (let k = 0; k < slides.length && slides[idx].dataset.skip; k++) idx = (idx + (i >= idx ? 1 : 1)) % slides.length;
   slides.forEach((s, j) => s.classList.toggle('on', j === idx));
@@ -719,7 +720,12 @@ function go(i) {
   const dur = Number(slides[idx].dataset.dur) || 15000;
   bar.style.transitionDuration = dur + 'ms';
   bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
-  clearTimeout(timer); timer = setTimeout(() => go(idx + 1), dur);
+  clearTimeout(timer);
+  if (slides[idx].id === 'promo-slide') {
+    // wait for the video to really finish (it may start late on a slow TV); fallback if it stalls
+    const v = $('promo-v'); v.onended = () => { v.onended = null; go(idx + 1); };
+    timer = setTimeout(() => go(idx + 1), dur + 45000);
+  } else timer = setTimeout(() => go(idx + 1), dur);
 }
 
 go(0);
