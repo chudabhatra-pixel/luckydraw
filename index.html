@@ -445,7 +445,7 @@ body.fidsmode::before{opacity:1 !important}
 .inc .ttl span{display:block;font-size:3.4vh;font-weight:600;color:#efe6ff;margin-top:.6vh}
 .inc .ttl em{display:inline-block;margin-top:.8vh;font-style:normal;font-size:2.8vh;font-weight:700;letter-spacing:.12em;color:#2a1904;background:linear-gradient(90deg,#d9a32c,#ffe9a8,#d9a32c);padding:.1vh 2vw;border-radius:999px}
 .inc .stage{position:absolute;left:7vw;right:7vw;bottom:0;height:76vh;display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:2vw;z-index:2}
-.inc .col{display:flex;flex-direction:column;align-items:center;cursor:pointer;--hc:#888}
+.inc .col{display:flex;flex-direction:column;align-items:center;--hc:#888}
 .inc .fig{position:relative;height:var(--fh);aspect-ratio:2/3;opacity:0;transform:scale(.2)}
 .inc .wz{width:100%;height:100%;display:block;overflow:visible;animation:bob 4s ease-in-out infinite paused;will-change:transform}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2vh)}}
@@ -484,7 +484,7 @@ body.fidsmode::before{opacity:1 !important}
 .inc2 .lh,.inc2 .row{display:grid;grid-template-columns:4vw 8.5vw minmax(0,1fr) 14.5vw 12.5vw;align-items:center;column-gap:1vw}
 .inc2 .lh{font-size:2.5vh;color:#f2c14e;padding:0 1.2vw 1.2vh;border-bottom:.3vh solid rgba(242,193,78,.6)}
 .inc2 .lh span:last-child,.inc2 .row .a{text-align:right}
-.inc2 .row{position:relative;flex:1;margin-top:1.1vh;padding:0 1.2vw;border-radius:1.2vh;background:rgba(20,14,48,.72);border:1px solid rgba(200,170,255,.14);overflow:hidden;cursor:pointer;opacity:0;transform:perspective(60vw) rotateX(-80deg);transform-origin:50% 0}
+.inc2 .row{position:relative;flex:1;margin-top:1.1vh;padding:0 1.2vw;border-radius:1.2vh;background:rgba(20,14,48,.72);border:1px solid rgba(200,170,255,.14);overflow:hidden;opacity:0;transform:perspective(60vw) rotateX(-80deg);transform-origin:50% 0}
 .inc2.play .row{animation:flipIn .7s cubic-bezier(.2,.9,.3,1.1) var(--t) both}
 @keyframes flipIn{to{opacity:1;transform:none}}
 .inc2 .row .bar{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--hc) 30%,transparent));transform:scaleX(0);transform-origin:0 50%;z-index:-1}
@@ -544,6 +544,23 @@ body.fidsmode::before{opacity:1 !important}
 .inc2 .row{margin-top:.9vh}
 .inc2 .row .r{font-size:5vh}.inc2 .row .c{font-size:3.2vh}.inc2 .row .n{font-size:2.8vh}.inc2 .row .a{font-size:4.2vh}
 .inc2 .row .h .house{font-size:2vh}
+/* auto motion */
+.inc .col .fig::before{content:'';position:absolute;left:50%;top:40%;width:110%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.6);background:radial-gradient(circle,rgba(255,215,110,.55),transparent 65%);opacity:0;pointer-events:none}
+.inc .col.cast .fig::before{animation:aura 1.8s ease-out both}
+@keyframes aura{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+.inc .col.cast .blk .amt{animation:amtPop 1.2s ease-out both}
+@keyframes amtPop{0%,100%{transform:none}30%{transform:scale(1.12)}}
+.inc .col.cast .medal{animation:swing 1.6s ease-in-out both}
+@keyframes swing{0%{transform:rotate(0)}20%{transform:rotate(-18deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-6deg)}80%,100%{transform:rotate(0)}}
+.inc2 .row.hl{background:rgba(255,244,210,.85);box-shadow:0 0 0 .3vh var(--hc),0 .6vh 2vh rgba(90,50,15,.25)}
+.inc2 .row{transition:background .5s,box-shadow .5s}
+.inc2 .row.hl .a{animation:amtPop 1.2s ease-out both}
+.inc2 .row.hl .house{animation:amtPop 1.2s ease-out both}
+.inc2 .row.hl::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%) no-repeat;background-size:250% 100%;animation:rowSweep 1.3s ease-out both;pointer-events:none}
+@keyframes rowSweep{from{background-position:150% 0}to{background-position:-60% 0}}
+.inc2 .side strong em{animation:emGlow 3s ease-in-out infinite paused}
+.slide.inc.on .side strong em{animation-play-state:running}
+@keyframes emGlow{0%,100%{text-shadow:0 .4vh 0 rgba(242,193,78,.6)}50%{text-shadow:0 .4vh 0 rgba(242,193,78,.6),0 0 3vh rgba(242,193,78,.9)}}
 .pop-inc{display:flex;gap:2.4vw;align-items:center}
 .pop-inc img{width:22vh;height:22vh;border-radius:50%;object-fit:cover;border:.6vh solid #f2c14e;flex:none}
 @media (prefers-reduced-motion:reduce){.inc *,.inc *::after{animation-duration:.01s !important;animation-iteration-count:1 !important}}
@@ -608,12 +625,10 @@ body.fidsmode::before{opacity:1 !important}
     <section class="slide inc inc1" id="inc1" data-dur="22000"><div class="sky"><svg class="castle" viewBox="0 0 1880 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a0820" d="M0 400V300h80v-40h30v40h60V230l35-60 35 60v70h70v-90h25v-30h20v30h25v90h90V200h20l-20-50h80l-20 50h20v100h100V250l45-90 45 90v50h80V170l25-70 25 70v-20h30l40-110 40 110h30v20l25-70 25 70v130h80v-50l45-90 45 90v50h100V200h20l-20-50h80l-20 50h20v100h90v-90h25v-30h20v30h25v90h70v-70l35-60 35 60v70h60v-40h30v40h80v100z"/><g fill="#ffd77a"><rect x="282" y="250" width="10" height="16" rx="5"/><rect x="560" y="230" width="10" height="16" rx="5"/><rect x="842" y="160" width="12" height="20" rx="6"/><rect x="940" y="130" width="14" height="22" rx="7"/><rect x="1066" y="160" width="12" height="20" rx="6"/><rect x="1350" y="230" width="10" height="16" rx="5"/><rect x="1628" y="250" width="10" height="16" rx="5"/><rect x="1000" y="210" width="10" height="16" rx="5" opacity=".7"/></g></svg></div><div class="dust"></div><div class="frame"><i class="cn tl"><svg viewBox="0 0 140 140"><g fill="none" stroke="#8b1e12" stroke-width="3" stroke-linecap="round"><path d="M14 132 C14 60 60 14 132 14"/><path d="M26 132 C26 70 70 26 132 26" stroke-width="1.5"/><path d="M40 70 C40 44 70 40 76 58 C80 72 62 76 58 66 C55 58 64 56 66 60"/><path d="M70 40 C44 40 40 70 58 76 C72 80 76 62 66 58 C58 55 56 64 60 66" transform="translate(0 0)"/><path d="M96 20 C110 34 118 30 124 22"/><path d="M20 96 C34 110 30 118 22 124"/></g><path d="M18 18 C26 8 36 14 30 22 C40 18 44 30 34 32 C26 34 22 26 18 18 Z" fill="#8b1e12"/><circle cx="50" cy="50" r="4" fill="#8b1e12"/></svg></i><i class="cn tr"><svg viewBox="0 0 140 140"><g fill="none" stroke="#8b1e12" stroke-width="3" stroke-linecap="round"><path d="M14 132 C14 60 60 14 132 14"/><path d="M26 132 C26 70 70 26 132 26" stroke-width="1.5"/><path d="M40 70 C40 44 70 40 76 58 C80 72 62 76 58 66 C55 58 64 56 66 60"/><path d="M70 40 C44 40 40 70 58 76 C72 80 76 62 66 58 C58 55 56 64 60 66" transform="translate(0 0)"/><path d="M96 20 C110 34 118 30 124 22"/><path d="M20 96 C34 110 30 118 22 124"/></g><path d="M18 18 C26 8 36 14 30 22 C40 18 44 30 34 32 C26 34 22 26 18 18 Z" fill="#8b1e12"/><circle cx="50" cy="50" r="4" fill="#8b1e12"/></svg></i><i class="cn bl"><svg viewBox="0 0 140 140"><g fill="none" stroke="#8b1e12" stroke-width="3" stroke-linecap="round"><path d="M14 132 C14 60 60 14 132 14"/><path d="M26 132 C26 70 70 26 132 26" stroke-width="1.5"/><path d="M40 70 C40 44 70 40 76 58 C80 72 62 76 58 66 C55 58 64 56 66 60"/><path d="M70 40 C44 40 40 70 58 76 C72 80 76 62 66 58 C58 55 56 64 60 66" transform="translate(0 0)"/><path d="M96 20 C110 34 118 30 124 22"/><path d="M20 96 C34 110 30 118 22 124"/></g><path d="M18 18 C26 8 36 14 30 22 C40 18 44 30 34 32 C26 34 22 26 18 18 Z" fill="#8b1e12"/><circle cx="50" cy="50" r="4" fill="#8b1e12"/></svg></i><i class="cn br"><svg viewBox="0 0 140 140"><g fill="none" stroke="#8b1e12" stroke-width="3" stroke-linecap="round"><path d="M14 132 C14 60 60 14 132 14"/><path d="M26 132 C26 70 70 26 132 26" stroke-width="1.5"/><path d="M40 70 C40 44 70 40 76 58 C80 72 62 76 58 66 C55 58 64 56 66 60"/><path d="M70 40 C44 40 40 70 58 76 C72 80 76 62 66 58 C58 55 56 64 60 66" transform="translate(0 0)"/><path d="M96 20 C110 34 118 30 124 22"/><path d="M20 96 C34 110 30 118 22 124"/></g><path d="M18 18 C26 8 36 14 30 22 C40 18 44 30 34 32 C26 34 22 26 18 18 Z" fill="#8b1e12"/><circle cx="50" cy="50" r="4" fill="#8b1e12"/></svg></i></div><div class="confetti"></div>
       <div class="ttl"><b>INCENTIVE</b><span>เดือนตุลาคม 2026 · TEAM RESELL</span><em>TOP 3 พ่อมดแม่มดรายได้สูงสุด</em></div>
       <div class="stage" id="inc-stage"></div>
-      <div class="hint">แตะตัวการ์ตูนเพื่อดูรายละเอียด · แตะที่ว่างเพื่อร่ายเวทย์ ✨</div>
     </section>
     <section class="slide inc inc2" id="inc2" data-dur="18000"><div class="sky"><svg class="castle" viewBox="0 0 1920 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a0820" d="M0 400V300h80v-40h30v40h60V230l35-60 35 60v70h70v-90h25v-30h20v30h25v90h90V200h20l-20-50h80l-20 50h20v100h100V250l45-90 45 90v50h80V170l25-70 25 70v-20h30l40-110 40 110h30v20l25-70 25 70v130h80v-50l45-90 45 90v50h100V200h20l-20-50h80l-20 50h20v100h90v-90h25v-30h20v30h25v90h70v-70l35-60 35 60v70h60v-40h30v40h80v100z"/><g fill="#ffd77a"><rect x="282" y="250" width="10" height="16" rx="5"/><rect x="560" y="230" width="10" height="16" rx="5"/><rect x="842" y="160" width="12" height="20" rx="6"/><rect x="940" y="130" width="14" height="22" rx="7"/><rect x="1066" y="160" width="12" height="20" rx="6"/><rect x="1350" y="230" width="10" height="16" rx="5"/><rect x="1628" y="250" width="10" height="16" rx="5"/><rect x="1000" y="210" width="10" height="16" rx="5" opacity=".7"/></g></svg></div><div class="dust"></div><div class="frame"><i class="cn tl"><svg viewBox="0 0 140 140"><g fill="none" stroke="#8b1e12" stroke-width="3" stroke-linecap="round"><path d="M14 132 C14 60 60 14 132 14"/><path d="M26 132 C26 70 70 26 132 26" stroke-width="1.5"/><path d="M40 70 C40 44 70 40 76 58 C80 72 62 76 58 66 C55 58 64 56 66 60"/><path d="M70 40 C44 40 40 70 58 76 C72 80 76 62 66 58 C58 55 56 64 60 66" transform="translate(0 0)"/><path d="M96 20 C110 34 118 30 124 22"/><path d="M20 96 C34 110 30 118 22 124"/></g><path d="M18 18 C26 8 36 14 30 22 C40 18 44 30 34 32 C26 34 22 26 18 18 Z" fill="#8b1e12"/><circle cx="50" cy="50" r="4" fill="#8b1e12"/></svg></i><i class="cn tr"><svg viewBox="0 0 140 140"><g fill="none" stroke="#8b1e12" stroke-width="3" stroke-linecap="round"><path d="M14 132 C14 60 60 14 132 14"/><path d="M26 132 C26 70 70 26 132 26" stroke-width="1.5"/><path d="M40 70 C40 44 70 40 76 58 C80 72 62 76 58 66 C55 58 64 56 66 60"/><path d="M70 40 C44 40 40 70 58 76 C72 80 76 62 66 58 C58 55 56 64 60 66" transform="translate(0 0)"/><path d="M96 20 C110 34 118 30 124 22"/><path d="M20 96 C34 110 30 118 22 124"/></g><path d="M18 18 C26 8 36 14 30 22 C40 18 44 30 34 32 C26 34 22 26 18 18 Z" fill="#8b1e12"/><circle cx="50" cy="50" r="4" fill="#8b1e12"/></svg></i><i class="cn bl"><svg viewBox="0 0 140 140"><g fill="none" stroke="#8b1e12" stroke-width="3" stroke-linecap="round"><path d="M14 132 C14 60 60 14 132 14"/><path d="M26 132 C26 70 70 26 132 26" stroke-width="1.5"/><path d="M40 70 C40 44 70 40 76 58 C80 72 62 76 58 66 C55 58 64 56 66 60"/><path d="M70 40 C44 40 40 70 58 76 C72 80 76 62 66 58 C58 55 56 64 60 66" transform="translate(0 0)"/><path d="M96 20 C110 34 118 30 124 22"/><path d="M20 96 C34 110 30 118 22 124"/></g><path d="M18 18 C26 8 36 14 30 22 C40 18 44 30 34 32 C26 34 22 26 18 18 Z" fill="#8b1e12"/><circle cx="50" cy="50" r="4" fill="#8b1e12"/></svg></i><i class="cn br"><svg viewBox="0 0 140 140"><g fill="none" stroke="#8b1e12" stroke-width="3" stroke-linecap="round"><path d="M14 132 C14 60 60 14 132 14"/><path d="M26 132 C26 70 70 26 132 26" stroke-width="1.5"/><path d="M40 70 C40 44 70 40 76 58 C80 72 62 76 58 66 C55 58 64 56 66 60"/><path d="M70 40 C44 40 40 70 58 76 C72 80 76 62 66 58 C58 55 56 64 60 66" transform="translate(0 0)"/><path d="M96 20 C110 34 118 30 124 22"/><path d="M20 96 C34 110 30 118 22 124"/></g><path d="M18 18 C26 8 36 14 30 22 C40 18 44 30 34 32 C26 34 22 26 18 18 Z" fill="#8b1e12"/><circle cx="50" cy="50" r="4" fill="#8b1e12"/></svg></i></div><div class="confetti"></div>
       <div class="side"><b>INCENTIVE</b><span>เดือนตุลาคม 2026</span><strong>อันดับ<em>4–10</em></strong></div>
       <div class="list" id="inc-list"></div>
-      <div class="hint">แตะแถวเพื่อดูรายละเอียด</div>
     </section>
     <section class="slide promo" id="promo-slide" data-dur="137500">
       <video id="promo-v" src="promo.mp4" playsinline preload="metadata"></video>
@@ -1030,7 +1045,7 @@ function incBuild() {
     const blk = el('div', 'blk'), amt = el('div', 'amt'); amt.dataset.v = p.amt; amt.append(document.createTextNode('0.00'), el('small', null, 'บาท'));
     blk.append(el('div', 'medal', String(p.rank)), houseChip(p.house), el('div', 'code', p.code), el('div', 'nm', p.name), amt);
     c.append(fig, blk);
-    c.addEventListener('click', (e) => { e.stopPropagation(); const r = $('inc1').getBoundingClientRect(), f = fig.getBoundingClientRect(); confetti($('inc1'), (f.right - r.left) / r.width * 100 - 2, (f.top - r.top) / r.height * 100 + 5, 30); setTimeout(() => incPop(p), 450); });
+    c.__fig = fig;
     st.appendChild(c);
   });
   const L = $('inc-list'), lh = el('div', 'lh'); ['อันดับ', 'รหัส TMS', 'ชื่อ', 'บ้าน', 'รายได้รวม (บาท)'].forEach((x) => lh.appendChild(el('span', null, x))); L.appendChild(lh);
@@ -1039,9 +1054,8 @@ function incBuild() {
     const a = el('span', 'a'); a.append(document.createTextNode('0.00')); a.dataset.v = p.amt;
     const h = el('span', 'h'); h.appendChild(houseChip(p.house));
     r.append(el('div', 'bar'), el('span', 'r', String(p.rank)), el('span', 'c', p.code), el('span', 'n', p.name), h, a);
-    r.addEventListener('click', (e) => { e.stopPropagation(); incPop(p); }); L.appendChild(r);
+    L.appendChild(r);
   });
-  ['inc1', 'inc2'].forEach((id) => $(id).addEventListener('click', (e) => { if (e.target.closest('.col,.row')) return; const r = $(id).getBoundingClientRect(); confetti($(id), (e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100, 40); }));
 }
 function confetti(sec, x, y, n) {
   const box = sec.querySelector('.confetti'); box.classList.remove('go'); box.replaceChildren();
@@ -1056,11 +1070,28 @@ function countUp(els, delay) {
     txt.textContent = '0.00'; requestAnimationFrame(step); });
 }
 let incBuilt = false;
+function incAuto(sec) {
+  clearInterval(window.__incA); let k = 0;
+  const tick = () => {
+    if (!sec.classList.contains('on')) { clearInterval(window.__incA); return; }
+    if (sec.id === 'inc1') {
+      const cols = [...sec.querySelectorAll('.col')], order = [1, 0, 2], c = cols[order[k % 3]]; k++;
+      cols.forEach((x) => x.classList.remove('cast')); void c.offsetWidth; c.classList.add('cast');
+      const r = sec.getBoundingClientRect(), f = c.__fig.getBoundingClientRect();
+      confetti(sec, (f.left + f.width * 0.93 - r.left) / r.width * 100, (f.top + f.height * 0.4 - r.top) / r.height * 100, 26);
+    } else {
+      const rows = [...sec.querySelectorAll('.row')]; rows.forEach((x) => x.classList.remove('hl'));
+      const r = rows[k % rows.length]; k++; void r.offsetWidth; r.classList.add('hl');
+    }
+  };
+  setTimeout(() => { tick(); window.__incA = setInterval(tick, sec.id === 'inc1' ? 4000 : 2200); }, sec.id === 'inc1' ? 5200 : 2600);
+}
 function incPlay(sec) {
   if (!incBuilt) { incBuild(); incBuilt = true; }
   sec.classList.remove('play'); void sec.offsetWidth; sec.classList.add('play');
   if (sec.id === 'inc1') { countUp(sec.querySelectorAll('.amt'), 1500); clearTimeout(window.__cf); window.__cf = setTimeout(() => sec.classList.contains('on') && confetti(sec, 50, 40, 70), 2300); }
   else countUp(sec.querySelectorAll('.row .a'), 600);
+  incAuto(sec);
 }
 function incPop(p) {
   const above = INC[p.rank - 2], below = INC[p.rank];
