@@ -429,7 +429,9 @@ body.airport::before,body.fidsmode::before{display:none !important}
 #fx-total .flap:not(.fxin)::before{animation:none}
 body.fidsmode::before{opacity:1 !important}
 .slide.promo{position:fixed;inset:0;z-index:15;background:#000;padding:0;gap:0}
-.slide.promo iframe{width:100%;height:100%;border:0;display:block;background:#000;pointer-events:none}
+.slide.promo video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
+.snd-hint{position:absolute;right:2vw;bottom:3vh;padding:1vh 1.6vw;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font-size:2vh;display:none}
+.snd-hint.on{display:block}
 </style>
 </head>
 <body>
@@ -485,7 +487,8 @@ body.fidsmode::before{opacity:1 !important}
       </section>
     </section>
     <section class="slide promo" id="promo-slide" data-dur="137500">
-      <iframe id="promo-f" title="Enforte Lucky Draw Dec 2026 · คลิปประกาศ" tabindex="-1"></iframe>
+      <video id="promo-v" src="promo.mp4" playsinline preload="metadata"></video>
+      <div class="snd-hint" id="snd-hint">🔇 กด OK หรือคลิกที่จอ 1 ครั้ง เพื่อเปิดเสียง</div>
     </section>
   </div>
   <div class="foot" id="dots"></div>
@@ -706,9 +709,9 @@ function go(i) {
   if (slides[idx].querySelector('#teams')) race();
   if (idx === 0) { if (!boardBuilt) { renderBoard(); boardBuilt = true; } else replay(slides[0]); playBoard(); }
   if (slides[idx].id === 'near-slide') { if (!finalBuilt) { renderFinal(); finalBuilt = true; } else replay(slides[idx]); }
-  { const pf = $('promo-f'), onP = slides[idx].id === 'promo-slide'; clearTimeout(window.__pT);
-    if (onP) { pf.src = 'about:blank'; window.__pT = setTimeout(() => { pf.src = 'promo.html'; }, 500); }
-    else if (pf.getAttribute('src') && pf.getAttribute('src') !== 'about:blank') window.__pT = setTimeout(() => { pf.src = 'about:blank'; }, 700); }
+  { const v = $('promo-v'), onP = slides[idx].id === 'promo-slide'; clearTimeout(window.__pT);
+    if (onP) { v.pause(); try { v.currentTime = 0; } catch (e) {} window.__pT = setTimeout(playPromo, 500); }
+    else if (!v.paused) window.__pT = setTimeout(() => v.pause(), 700); }
   document.body.classList.add('airport');
   const toFids = idx === 0; clearTimeout(fsT);
   if (!document.body.classList.contains('fidsmode') && !toFids) {} else fsT = setTimeout(() => document.body.classList.toggle('fidsmode', toFids), document.body.classList.contains('fidsmode') === toFids ? 0 : 580);
@@ -834,6 +837,15 @@ function agentPop(a, rank) {
     b.appendChild(t);
   });
 }
+
+/* ---------- promo video with sound ---------- */
+let soundOK = false;
+function playPromo() {
+  const v = $('promo-v'); v.muted = !soundOK; $('snd-hint').classList.toggle('on', !soundOK);
+  const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; $('snd-hint').classList.add('on'); v.play().catch(() => {}); });
+}
+const unlockSound = () => { if (soundOK) return; soundOK = true; const v = $('promo-v'); $('snd-hint').classList.remove('on'); if (slides[idx].id === 'promo-slide') { v.muted = false; v.play().catch(() => {}); } };
+document.addEventListener('click', unlockSound, true); document.addEventListener('keydown', unlockSound, true);
 function toggleFs() { const d = document.documentElement; if (!document.fullscreenElement) { (d.requestFullscreen || d.webkitRequestFullscreen || function(){}).call(d); } else { document.exitFullscreen && document.exitFullscreen(); } }
 $('fs').addEventListener('click', toggleFs);
 $('fs1').addEventListener('click', (e) => { e.stopPropagation(); toggleFs(); });
