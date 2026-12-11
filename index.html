@@ -384,6 +384,96 @@ body.lastcall .fx-top,body.lastcall .fx-th{filter:hue-rotate(-28deg) saturate(1.
 /* TODAY bars grow */
 .td-bar i{width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
 .slide.on .td-bar i{width:var(--w)}
+/* ===== Light theme (Enforte green) ===== */
+body.light,body.light.airport,body.light.fidsmode{background:#f4f7f0 !important;color:#1f2a1a}
+body.light::before,body.light .fx,body.light .beam,body.light .floor{display:none !important}
+body.light .fids{color:#1f2a1a}
+body.light .fx-head{background:linear-gradient(180deg,#76bd47,#3f8f2c) !important;color:#fff;border-color:#8ccb61;box-shadow:0 .5vh 0 #2c6a1e,0 1vh 2vh rgba(40,80,20,.25)}
+body.light .fx-head *{color:#fff}
+body.light .brand .tr-tag{background:#fff;color:#3f8f2c}
+body.light .fx-cd{color:#fff !important}
+body.light .fx-mark{background:#fff;box-shadow:.4vh 0 0 #cde8b8}
+body.light .fx-right .fx-fs{background:#fff;color:#3f8f2c;border-color:#cde8b8}
+body.light .fx-logo,body.light .logo{box-shadow:0 2px 8px rgba(0,0,0,.12)}
+body.light .fx-panel,body.light .fx-g{background:#fff !important;border:1px solid #dce6d3 !important;box-shadow:0 .6vh 1.6vh rgba(60,90,40,.08) !important;color:#3c4a35}
+body.light .fx-heropanel::after{display:none}
+body.light .fx-eyebrow{color:#3f8f2c}
+body.light .fx-mlabel,body.light .fx-plab{color:#6b7a63}
+body.light .fx-rule{background:#e3eadb}
+body.light .fx-pbar{background:#e8eee2}
+body.light .fx-th{background:linear-gradient(180deg,#76bd47,#3f8f2c) !important;color:#fff !important;border-color:#8ccb61 !important}
+body.light .fx-th *{color:#fff !important}
+body.light .fx-tr{background:#fff !important;border-bottom:1px solid #e6ede0 !important}
+body.light .fx-tr:nth-child(even){background:#f8fbf5 !important}
+body.light .fids .flap{background:#f3f6ef !important;border:1px solid #d5dfcc !important;box-shadow:none !important}
+body.light .fids .flap :is(.ft,.fb,.flt,.flb),body.light .fids .fx-row .flap :is(.ft,.fb,.flt,.flb),body.light .fids .fx-foot .flap :is(.ft,.fb,.flt,.flb),body.light .fids .fx-mid .flap :is(.ft,.fb,.flt,.flb){background:#f3f6ef !important}
+body.light .fids .flap .fsz{color:#1f2a1a !important}
+body.light .fids .flap .ft::after,body.light .fids .flap .flt::after,body.light .fids .flap .fb::after,body.light .fids .flap .flb::after{color:#1f2a1a !important;text-shadow:none !important}
+body.light .flap .hinge{display:none}
+body.light #fx-total .flap{background:linear-gradient(180deg,#f3fbe9,#e2f2d2) !important;border-color:#8cc56a !important;box-shadow:0 0 2.4vh rgba(109,179,63,.25) !important}
+body.light #fx-total .flap .fsz{color:#2f7a20 !important;text-shadow:none !important}
+body.light .fx-cur{color:#2f7a20 !important;text-shadow:none !important}
+body.light .fx-g{color:#4b5a44 !important}
+body.light .fc .fc-warn .flap .fsz{color:#c2185b !important}
+body.light .fc .fc-empty{color:#6b7a63}
+body.light .sub,body.light.airport .sub{color:#5d6b57}
+body.light .sub b{color:#1f2a1a}
+body.light .bd-title b{color:#3f8f2c}
+body.light .bd-title i,body.light .bd-clock small,body.light .bd-cell label,body.light .bd-th small,body.light .bd-foot .g{color:#5d6b57}
+body.light .bd-plane{color:#3f8f2c}
+body.light .bd-th{color:#3f8f2c}
+body.light .meta{color:#5d6b57}
+body.light .btn{color:#3f8f2c;background:#fff;border-color:#cde8b8}
+body.light.airport table th,body.light th{color:#3f8f2c !important;border-bottom:2px solid #6db33f !important}
+body.light.airport table td,body.light td{background:#fff !important;border-top:3px solid #f4f7f0 !important;color:#1f2a1a !important}
+body.light.airport .rank,body.light .rank,body.light .bd-tr .rank{color:#3f8f2c}
+body.light .cols.two td.tg{color:#6b7a63 !important}
+body.light .cols.two td.pc{color:#2f7a20 !important}
+body.light .need{color:#5d6b57}
+body.light .need.hot{color:#d9480f}
+body.light td.blink::after{background:#6db33f}
+body.light .team .val small{color:#5d6b57}
+body.light .team .val small.need2,body.light .team .gap{color:#2f7a20}
+body.light .team.thd{color:#3f8f2c;border-bottom-color:#6db33f}
+body.light #teams .track{background:linear-gradient(90deg,#eef3e8,#e3ebda) !important}
+body.light #teams .track::before{background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 10px,transparent 10px 22px)}
+body.light #teams .track::after{box-shadow:0 0 0 4px rgba(0,0,0,.06)}
+body.light #teams .trail{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tc) 30%,transparent) 40%,var(--tc)) !important;box-shadow:none !important}
+body.light #teams .finish{border-left-color:#3f8f2c}
+body.light #teams .finishlab{background:#fff;color:#3f8f2c;border-color:#8cc56a}
+body.light #teams .rwy{color:#5d6b57}
+body.light #teams .rwy b{color:#1f2a1a}
+body.light #teams .rwy b.tg{color:#2f7a20}
+body.light .td-h{color:#3f8f2c;border-bottom-color:#6db33f}
+body.light .td-r,body.light .td-box{background:#fff !important;border-color:#dce6d3;box-shadow:0 .4vh 1.2vh rgba(60,90,40,.07)}
+body.light .td-box{border-top-color:#6db33f}
+body.light .td-box h3{color:#3f8f2c}
+body.light .td-n,body.light .td-note,body.light .td-box li .tm,body.light .td-box li.empty{color:#5d6b57}
+body.light .td-n b{color:#1f2a1a}
+body.light .td-bar{background:#e8eee2}
+body.light .td-pc{color:#d99a00}
+body.light .td-pc.ok,body.light .td-box li em{color:#12a58e}
+body.light .dot{background:rgba(0,0,0,.15)}
+body.light .dot.on,body.light.airport .dot.on{background:#3f8f2c;box-shadow:0 0 10px rgba(63,143,44,.5)}
+body.light .bar,body.light.airport .bar{background:linear-gradient(90deg,#6db33f,#3f8f2c)}
+body.light .ann{background:rgba(240,245,235,.85)}
+body.light .ann-card{background:#fff;color:#1f2a1a}
+body.light .ann-top{color:#3f8f2c}
+body.light .ann-sub{color:#5d6b57}
+body.light .pop{background:rgba(240,245,235,.8)}
+body.light .pop-card{background:#fff;border-color:#6db33f;color:#1f2a1a}
+body.light .pop-x{color:#1f2a1a}
+body.light .pop-h span{color:#5d6b57}
+body.light .pop-k div{background:#f4f7f0}
+body.light .lights i{background:#e6e6e6}
+body.light .hero{background:linear-gradient(90deg,#3f8f2c,#6db33f 50%,#2f7a20);-webkit-background-clip:text;background-clip:text}
+body.light .tile{background:#fff;border-color:#dce6d3;box-shadow:0 .6vh 1.6vh rgba(60,90,40,.08)}
+body.light .tile .l{color:#5d6b57}
+body.light .brand{color:#2f7a20 !important}
+body.light .cd{color:#5d6b57 !important}
+body.light .slide .bd-head,body.light .board .bd-head{border-bottom-color:#6db33f !important}
+body.light .bd-foot{border-top-color:#a9d48c}
+body.light .fids .fx-g2 .flap .fsz .unit{color:#5d6b57 !important}
 /* popup */
 .pop{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(5,6,8,.7)}
 .pop.on{display:flex}
@@ -634,7 +724,7 @@ body.fidsmode::before{opacity:1 !important}
 .snd-hint.on{display:block}
 </style>
 </head>
-<body>
+<body><script>window.THEME=/[?&]theme=dark/.test(location.search)?'dark':'light';if(window.THEME==='light')document.body.classList.add('light');</script>
 
 
 <div class="app">
@@ -753,7 +843,8 @@ const wdUpTo = (day) => { let n = 0; for (let d = 1; d <= Math.min(day, 31); d++
 const dayNum = (asOf) => parseInt(String(asOf || ''), 10);
 const WD = Math.max(1, wdUpTo(dayNum(DATA.asOf) || DATA.wd)), AOV_MIN = 2300;
 const MWD = wdUpTo(31);
-const COLORS = {'TOP':'#ffc83d','NORMAL':'#ff8a50','BLIND BOX':'#2ed3b7','AOV ไม่ถึง':'#ff5c9a','ยังไม่ถึง':'rgba(255,255,255,.35)'};
+const LIGHT = window.THEME === 'light';
+const COLORS = LIGHT ? {'TOP':'#d99a00','NORMAL':'#e8692c','BLIND BOX':'#12a58e','AOV ไม่ถึง':'#d6336c','ยังไม่ถึง':'rgba(0,0,0,.35)'} : {'TOP':'#ffc83d','NORMAL':'#ff8a50','BLIND BOX':'#2ed3b7','AOV ไม่ถึง':'#ff5c9a','ยังไม่ถึง':'rgba(255,255,255,.35)'};
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const by = new Map(DATA.sales.map((s) => [s.code, s]));
 const TEAM_TGT = {'Awesome':140000,'Infinity':127500,'Wealthy':120000,'Super-rich':87500,'Speed One':37500}; // fixed team targets per day (unchanged when members resign)
@@ -770,7 +861,7 @@ const $ = (id) => document.getElementById(id);
 $('asof').textContent = 'ข้อมูล ณ ' + DATA.asOf;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const XMAX = 120;
-const TEAMCOL = {'Awesome':'#e8112d','Infinity':'#00c2b2','Wealthy':'#ff8a00','Super-rich':'#2f6bff','Speed One':'#c8d400'};
+const TEAMCOL = LIGHT ? {'Awesome':'#e8112d','Infinity':'#00a596','Wealthy':'#f08000','Super-rich':'#2f6bff','Speed One':'#9aa600'} : {'Awesome':'#e8112d','Infinity':'#00c2b2','Wealthy':'#ff8a00','Super-rich':'#2f6bff','Speed One':'#c8d400'};
 const carSvg = (c) => '<svg class="car" viewBox="0 0 100 60" aria-hidden="true"><path d="M96 30c0-3-4-5-9-5H62L42 3h-9l10 22H20L12 13H5l5 17-5 17h7l8-12h23L33 57h9l20-22h25c5 0 9-2 9-5z" fill="' + c + '"/><path d="M96 30c0-3-4-5-9-5H62v10h25c5 0 9-2 9-5z" fill="#fff" opacity=".25"/><circle cx="80" cy="28" r="1.6" fill="#fff"/><circle cx="74" cy="28" r="1.6" fill="#fff"/><circle cx="68" cy="28" r="1.6" fill="#fff"/></svg>';
 const teamStats = ['Awesome','Infinity','Wealthy','Super-rich','Speed One'].map((team) => {
   const rows = agents.filter((a) => a.team === team);
@@ -929,7 +1020,7 @@ function renderBoard() {
   });
   const foot = $('fx-foot'); foot.replaceChildren();
   [['TOP','TOP · ≥ 120%','ลุ้น iPad 11 / Xiaomi Pad Mini (2 รางวัล)','#f5c518'],['NORMAL','NORMAL · 110–119.9%','เครื่องฟอกอากาศ / หม้อทอด (3 รางวัล)','#ff8a50'],['BLIND BOX','BLIND BOX · 100–109.9%','เงินสด + ของรางวัล (14 รางวัล)','#2ed3b7']].forEach(([k, lab, prize, col], i) => {
-    const g = el('div', 'fx-g fx-g2'); g.style.setProperty('--c', col);
+    const g = el('div', 'fx-g fx-g2'); g.style.setProperty('--c', LIGHT ? ({'#f5c518':'#c98a00','#ff8a50':'#e8692c','#2ed3b7':'#12a58e'}[col] || col) : col);
     const n = el('div', 'flap-strip'); const t = el('div', 'fx-gt');
     t.append(el('b', null, lab), el('span', null, prize));
     g.append(n, t); foot.appendChild(g); addFlaps(n, String(count(k)), 900 + i * 120); { const z = n.querySelector('.fsz'); if (z) z.appendChild(el('small', 'unit', 'คน')); }
