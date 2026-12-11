@@ -876,8 +876,11 @@ const agents = DATA.targets.map((t) => {
   const status = pct >= 100 && s.aov < AOV_MIN ? 'AOV ไม่ถึง' : tier;
   return {code: t.code, team: t.team, sale: s.sale, approved: s.approved, aov: s.aov, avg, target: t.target, pct, status, gap: Math.max(0, t.target * WD - s.sale)};
 }).sort((a, b) => b.pct - a.pct);
+const TGT_CODES = new Set(DATA.targets.map((t) => t.code));
+const extras = DATA.sales.filter((s) => !TGT_CODES.has(s.code)); // sales from codes with no target yet (new staff): counted in totals, not in targets/ranking
+const exSale = (team) => extras.filter((e) => e.team === team).reduce((x, e) => x + e.sale, 0);
 const count = (st) => agents.filter((a) => a.status === st).length;
-const total = agents.reduce((x, a) => x + a.sale, 0), orders = agents.reduce((x, a) => x + a.approved, 0);
+const total = agents.reduce((x, a) => x + a.sale, 0) + extras.reduce((x, e) => x + e.sale, 0), orders = agents.reduce((x, a) => x + a.approved, 0) + extras.reduce((x, e) => x + (e.approved || 0), 0);
 const $ = (id) => document.getElementById(id);
 $('asof').textContent = 'ข้อมูล ณ ' + DATA.asOf;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -886,7 +889,7 @@ const TEAMCOL = LIGHT ? {'Awesome':'#e8112d','Infinity':'#00a596','Wealthy':'#f0
 const carSvg = (c) => '<svg class="car" viewBox="0 0 100 60" aria-hidden="true"><path d="M96 30c0-3-4-5-9-5H62L42 3h-9l10 22H20L12 13H5l5 17-5 17h7l8-12h23L33 57h9l20-22h25c5 0 9-2 9-5z" fill="' + c + '"/><path d="M96 30c0-3-4-5-9-5H62v10h25c5 0 9-2 9-5z" fill="#fff" opacity=".25"/><circle cx="80" cy="28" r="1.6" fill="#fff"/><circle cx="74" cy="28" r="1.6" fill="#fff"/><circle cx="68" cy="28" r="1.6" fill="#fff"/></svg>';
 const teamStats = ['Awesome','Infinity','Wealthy','Super-rich','Speed One'].map((team) => {
   const rows = agents.filter((a) => a.team === team);
-  const sale = rows.reduce((x, a) => x + a.sale, 0), target = TEAM_TGT[team] || rows.reduce((x, a) => x + a.target, 0);
+  const sale = rows.reduce((x, a) => x + a.sale, 0) + exSale(team), target = TEAM_TGT[team] || rows.reduce((x, a) => x + a.target, 0);
   const pct = target ? Math.round(sale / WD / target * 1000) / 10 : 0;
   const passed = rows.filter((a) => ['TOP','NORMAL','BLIND BOX'].includes(a.status)).length;
   return {team, pct, passed, n: rows.length, avg: sale / WD, sale, target, ok: pct >= 100 && passed * 2 >= rows.length};
@@ -1023,7 +1026,7 @@ function renderBoard() {
   const rows = $('fx-rows'); rows.replaceChildren();
   ['Awesome','Infinity','Wealthy','Super-rich','Speed One'].map((team) => {
     const rs = agents.filter((a) => a.team === team);
-    const sale = rs.reduce((x, a) => x + a.sale, 0), target = TEAM_TGT[team] || rs.reduce((x, a) => x + a.target, 0);
+    const sale = rs.reduce((x, a) => x + a.sale, 0) + exSale(team), target = TEAM_TGT[team] || rs.reduce((x, a) => x + a.target, 0);
     const pct = target ? Math.round(sale / WD / target * 1000) / 10 : 0;
     const passed = rs.filter((a) => ['TOP','NORMAL','BLIND BOX'].includes(a.status)).length;
     return {team, sale, pct, passed, n: rs.length, ok: pct >= 100 && passed * 2 >= rs.length};
@@ -1138,8 +1141,9 @@ function showToday(h) {
   if (!base && WD === 1) base = {};
   if (!base) return;
   const today = agents.map((a) => ({a, v: Math.max(0, a.sale - (base[a.code] || 0))}));
+  const exToday = extras.map((e) => ({a: e, v: Math.max(0, e.sale - (base[e.code] || 0))}));
   const rows = $('td-rows'); rows.replaceChildren();
-  Object.keys(TEAM_TGT).map((team) => ({team, v: today.filter((x) => x.a.team === team).reduce((s, x) => s + x.v, 0), tg: TEAM_TGT[team]})).sort((x, y) => y.v / y.tg - x.v / x.tg).forEach((t) => {
+  Object.keys(TEAM_TGT).map((team) => ({team, v: today.concat(exToday).filter((x) => x.a.team === team).reduce((s, x) => s + x.v, 0), tg: TEAM_TGT[team]})).sort((x, y) => y.v / y.tg - x.v / x.tg).forEach((t) => {
     const pc = t.v / t.tg * 100, r = el('div', 'td-r'); r.style.setProperty('--tc', TEAMCOL[t.team]);
     const bar = el('div', 'td-bar'), f = el('i'); f.style.setProperty('--w', Math.min(pc, 100) + '%'); if (pc >= 100) f.classList.add('ok'); bar.appendChild(f);
     const nums = el('div', 'td-n'); nums.append(el('b', null, fmt(t.v)), el('span', null, ' / ' + fmt(t.tg)));
@@ -1147,7 +1151,7 @@ function showToday(h) {
     r.append(el('div', 'td-name', t.team), mid, el('div', 'td-pc' + (pc >= 100 ? ' ok' : ''), pc.toFixed(0) + '%'));
     rows.appendChild(r);
   });
-  { const tv = today.reduce((s, x) => s + x.v, 0), tg = Object.values(TEAM_TGT).reduce((s, v) => s + v, 0), pc = tv / tg * 100;
+  { const tv = today.concat(exToday).reduce((s, x) => s + x.v, 0), tg = Object.values(TEAM_TGT).reduce((s, v) => s + v, 0), pc = tv / tg * 100;
     const r = el('div', 'td-r td-total'); r.style.setProperty('--tc', LIGHT ? '#3f8f2c' : '#f5c518');
     const bar = el('div', 'td-bar'), f = el('i'); f.style.setProperty('--w', Math.min(pc, 100) + '%'); if (pc >= 100) f.classList.add('ok'); bar.appendChild(f);
     const nums = el('div', 'td-n'); nums.append(el('b', null, fmt(tv)), el('span', null, ' / ' + fmt(tg)));
