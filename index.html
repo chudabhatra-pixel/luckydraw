@@ -1124,12 +1124,15 @@ const REPO = 'chudabhatra-pixel/luckydraw';
 const dayOf = (asOf) => String(asOf || '').split(' · ')[0].trim();
 const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const minOf = (asOf) => { const r = /(\d{1,2}):(\d{2})/.exec(String(asOf || '').split(' · ')[1] || ''); return r ? +r[1] * 60 + +r[2] : null; };
+const BASE_CUTOFF = 9 * 60 + 30; /* an update of today at or before 09:30 is the start-of-day baseline */
 async function loadHistory() {
-  const ck = 'lh:' + DATA.asOf; const c = lsGet(ck); if (c) return c;
+  const ck = 'lh2:' + DATA.asOf; const c = lsGet(ck); if (c) return c;
   const r = await fetch('https://api.github.com/repos/' + REPO + '/commits?path=index.html&per_page=60', {cache: 'no-store'});
   if (!r.ok) throw new Error('commits ' + r.status);
   const ups = (await r.json()).map((x) => ({sha: x.sha, msg: (x.commit.message || '').split('\n')[0]})).filter((x) => x.msg.startsWith('Update Resell MTD ')).map((x) => ({sha: x.sha, asOf: x.msg.slice(18).trim()}));
-  const prevC = ups.find((x) => x.asOf !== DATA.asOf), baseC = ups.find((x) => dayOf(x.asOf) !== dayOf(DATA.asOf));
+  const morningC = ups.filter((x) => dayOf(x.asOf) === dayOf(DATA.asOf) && minOf(x.asOf) != null && minOf(x.asOf) <= BASE_CUTOFF).pop();
+  const prevC = ups.find((x) => x.asOf !== DATA.asOf), baseC = morningC || ups.find((x) => dayOf(x.asOf) !== dayOf(DATA.asOf));
   const get = async (cm) => { if (!cm) return null; const t = await (await fetch('https://raw.githubusercontent.com/' + REPO + '/' + cm.sha + '/index.html')).text(); const line = t.split('\n').find((l) => l.startsWith('const DATA = ')); if (!line) return null; const d = JSON.parse(line.slice(13).replace(/;\s*$/, '')); return {asOf: d.asOf, wd: d.wd, sales: Object.fromEntries(d.sales.map((x) => [x.code, x.sale]))}; };
   const prev = await get(prevC), base = (baseC && prevC && baseC.sha === prevC.sha) ? prev : await get(baseC);
   const out = {prev, base}; lsSet(ck, out); return out;
